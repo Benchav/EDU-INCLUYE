@@ -1,173 +1,212 @@
-// src/components/Contacto.jsx
-import React, { useState } from 'react';
-import '../styles/Contacto.css';
+import React, { useEffect, useState } from 'react';
+import { FaEnvelope, FaCircleInfo, FaMapLocationDot, FaPaperPlane } from 'react-icons/fa6';
+import PageIntro from '../components/PageIntro';
+import { useAuth } from '../hooks/useAuth';
+import { getMessages, saveMessage } from '../lib/storage';
+import { toast } from '../lib/toast';
+
+const initialForm = { name: '', email: '', message: '' };
 
 export default function Contacto() {
-  const [formData, setFormData] = useState({
-    nombre: '',
-    email: '',
-    mensaje: ''
+  const { user } = useAuth();
+  const [form, setForm] = useState({
+    ...initialForm,
+    name: user?.name || '',
+    email: user?.email || '',
   });
-  
-  const [errors, setErrors] = useState({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitSuccess, setSubmitSuccess] = useState(false);
-  
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-    
-    // Validación en tiempo real
-    if (errors[name]) {
-      setErrors(prev => {
-        const newErrors = { ...prev };
-        delete newErrors[name];
-        return newErrors;
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState(null);
+  const [messages, setMessages] = useState(getMessages);
+
+  useEffect(() => {
+    document.title = 'Contacto · EduIncluye';
+  }, []);
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (error) setError('');
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    setError('');
+    try {
+      const entry = saveMessage({
+        name: form.name,
+        email: form.email,
+        message: form.message,
       });
-    }
-  };
-  
-  const validateForm = () => {
-    const newErrors = {};
-    
-    if (!formData.nombre.trim()) {
-      newErrors.nombre = 'El nombre es obligatorio';
-    }
-    
-    if (!formData.email.trim()) {
-      newErrors.email = 'El email es obligatorio';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'Email inválido';
-    }
-    
-    if (!formData.mensaje.trim()) {
-      newErrors.mensaje = 'El mensaje es obligatorio';
-    }
-    
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-  
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    
-    if (validateForm()) {
-      setIsSubmitting(true);
-      
-      // Simular envío a servidor
-      setTimeout(() => {
-        setIsSubmitting(false);
-        setSubmitSuccess(true);
-        setFormData({ nombre: '', email: '', mensaje: '' });
-        
-        // Resetear mensaje de éxito después de 5 segundos
-        setTimeout(() => setSubmitSuccess(false), 5000);
-      }, 1500);
+      setMessages(getMessages());
+      setSuccess(entry);
+      setForm((prev) => ({ ...prev, message: '' }));
+      toast('Mensaje guardado', {
+        tone: 'success',
+        description: 'Quedó registrado en este navegador.',
+      });
+    } catch (err) {
+      setError(err.message || 'No se pudo guardar el mensaje.');
     }
   };
 
   return (
-    <section className="contacto" id="contacto">
-      <div className="contacto-container">
-        <div className="contacto-header">
-          <h2>Contáctanos</h2>
-          <p>¿Tienes alguna pregunta o comentario? Escríbenos y te responderemos pronto.</p>
-        </div>
-        
-        <form className="contacto__form" onSubmit={handleSubmit} noValidate>
-          <div className="form-group">
-            <label htmlFor="nombre">
-              Nombre
-              {errors.nombre && <span className="error-message">{errors.nombre}</span>}
-            </label>
-            <input 
-              type="text" 
-              id="nombre" 
-              name="nombre" 
-              placeholder="Nombre completo" 
-              value={formData.nombre}
-              onChange={handleChange}
-              className={errors.nombre ? 'has-error' : ''}
-            />
+    <div className="page contacto-page">
+      <PageIntro
+        kicker="HABLEMOS"
+        title={
+          <>
+            ¿Dudas o ideas? <em>Escríbenos.</em>
+          </>
+        }
+        subtitle="Este espacio es una demo local: tu mensaje se guarda en este navegador para que puedas probar el flujo completo sin depender de un servidor."
+      />
+
+      <div className="contact-layout">
+        <section className="panel contact-form-panel">
+          <div className="section-head">
+            <div>
+              <p className="kicker">FORMULARIO</p>
+              <h2>Cuéntanos en qué te podemos ayudar</h2>
+            </div>
           </div>
-          
-          <div className="form-group">
-            <label htmlFor="email">
-              Email
-              {errors.email && <span className="error-message">{errors.email}</span>}
-            </label>
-            <input 
-              type="email" 
-              id="email" 
-              name="email" 
-              placeholder="Corre@gmail.com" 
-              value={formData.email}
-              onChange={handleChange}
-              className={errors.email ? 'has-error' : ''}
-            />
-          </div>
-          
-          <div className="form-group">
-            <label htmlFor="mensaje">
-              Mensaje
-              {errors.mensaje && <span className="error-message">{errors.mensaje}</span>}
-            </label>
-            <textarea 
-              id="mensaje" 
-              name="mensaje" 
-              placeholder="Escribe tu mensaje aquí..." 
-              value={formData.mensaje}
-              onChange={handleChange}
-              className={errors.mensaje ? 'has-error' : ''}
-            ></textarea>
-          </div>
-          
-          <button 
-            type="submit" 
-            className={`submit-btn ${isSubmitting ? 'submitting' : ''}`}
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? (
-              <>
-                <span className="spinner"></span> Enviando...
-              </>
-            ) : (
-              'Enviar mensaje'
-            )}
-          </button>
-          
-          {submitSuccess && (
-            <div className="success-message">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              ¡Mensaje enviado con éxito! Te responderemos pronto.
+
+          {success && (
+            <div className="form-success" role="status">
+              <strong>¡Listo! Tu mensaje quedó guardado.</strong>
+              <p>
+                Referencia <span className="mono">{success.id}</span> · puedes verlo en la lista
+                de mensajes locales.
+              </p>
             </div>
           )}
-        </form>
-        
-        <div className="contacto-info">
-          <div className="info-item">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-              <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-            </svg>
-            <div>
-              <h3>Email</h3>
-              <p>edu-incluye@gmail.com</p>
+
+          <form onSubmit={handleSubmit} noValidate>
+            {error && (
+              <p className="form-alert" role="alert">
+                {error}
+              </p>
+            )}
+            <div className="field-grid">
+              <div className="field">
+                <label htmlFor="contact-name">Nombre</label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  placeholder="Tu nombre"
+                  value={form.name}
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="contact-email">Correo</label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  placeholder="tu@correo.com"
+                  value={form.email}
+                  onChange={handleChange}
+                />
+              </div>
             </div>
-          </div>
-          
-          <div className="info-item">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-              <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
-            </svg>
-            <div>
-              <h3>Teléfono</h3>
-              <p>+505 912 345 678</p>
+            <div className="field">
+              <label htmlFor="contact-message">Mensaje</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={5}
+                placeholder="Escribe tu mensaje o sugerencia…"
+                value={form.message}
+                onChange={handleChange}
+              />
             </div>
-          </div>
-        </div>
+            <div className="contact-form__foot">
+              <button type="submit" className="btn btn--primary">
+                Guardar mensaje <FaPaperPlane size={12} />
+              </button>
+              <p className="muted-small">
+                Se guarda localmente; no se envía a ningún servidor.
+              </p>
+            </div>
+          </form>
+        </section>
+
+        <aside className="contact-side">
+          <section className="panel panel--side accent-coral">
+            <p className="kicker">CONTACTO</p>
+            <h2>EduIncluye</h2>
+            <ul className="contact-info">
+              <li>
+                <span className="contact-info__icon">
+                  <FaEnvelope size={14} />
+                </span>
+                <div>
+                  <strong>Correo</strong>
+                  <p>edu-incluye@gmail.com</p>
+                </div>
+              </li>
+              <li>
+                <span className="contact-info__icon">
+                  <FaMapLocationDot size={14} />
+                </span>
+                <div>
+                  <strong>Ubicación</strong>
+                  <p>Managua, Nicaragua</p>
+                </div>
+              </li>
+            </ul>
+            <p className="muted-small">
+              Proyecto educativo para acercar la Lengua de Señas Nicaragüense a más personas.
+            </p>
+          </section>
+
+          <section className="panel panel--side">
+            <p className="kicker">CÓMO FUNCIONA ESTA DEMO</p>
+            <h2>
+              <FaCircleInfo size={14} /> Todo local
+            </h2>
+            <p className="muted-small">
+              No hay backend ni envío de correos. Los mensajes que guardes aquí quedan en{' '}
+              <span className="mono">localStorage</span> y puedes verlos abajo; si borras los
+              datos del navegador, desaparecen.
+            </p>
+          </section>
+        </aside>
       </div>
-    </section>
+
+      <section className="panel local-messages" aria-labelledby="local-messages-title">
+        <div className="section-head">
+          <div>
+            <p className="kicker">GUARDADOS EN ESTE NAVEGADOR</p>
+            <h2 id="local-messages-title">Tus mensajes locales</h2>
+          </div>
+          <span className="results-pill mono">{messages.length}</span>
+        </div>
+        {messages.length ? (
+          <ul className="message-list">
+            {messages.map((entry) => (
+              <li key={entry.id} className="message-item">
+                <div className="message-item__head">
+                  <strong>{entry.name}</strong>
+                  <span className="mono">
+                    {new Date(entry.createdAt).toLocaleString('es-NI', {
+                      dateStyle: 'medium',
+                      timeStyle: 'short',
+                    })}
+                  </span>
+                </div>
+                <p className="message-item__email">{entry.email}</p>
+                <p>{entry.message}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="muted-small">
+            Aún no hay mensajes guardados. Envía el formulario para ver cómo se persiste.
+          </p>
+        )}
+      </section>
+    </div>
   );
 }

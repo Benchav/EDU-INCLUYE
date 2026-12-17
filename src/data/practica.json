@@ -1,52 +1,128 @@
 [
-  { 
-    "palabra": "Hola", 
-    "mediaUrl": "https://placehold.co/400x300/2A3B4D/FFFFFF?text=Seña+de+Hola", 
-    "descripcion": "Un saludo común para empezar una conversación."
+  {
+    "id": "q01",
+    "categoryId": "dias",
+    "answer": "Lunes",
+    "prompt": "Forma la letra L con la mano dominante: índice y pulgar extendidos formando un ángulo recto."
   },
-  { 
-    "palabra": "Gracias", 
-    "mediaUrl": "https://placehold.co/400x300/2A3B4D/FFFFFF?text=Seña+de+Gracias", 
-    "descripcion": "Seña de agradecimiento."
+  {
+    "id": "q02",
+    "categoryId": "dias",
+    "answer": "Martes",
+    "prompt": "Forma la letra M con tres dedos extendidos y el pulgar y el meñique doblados."
   },
-  { 
-    "palabra": "Casa", 
-    "mediaUrl": "https://placehold.co/400x300/2A3B4D/FFFFFF?text=Seña+de+Casa", 
-    "descripcion": "Lugar donde vive una familia."
+  {
+    "id": "q03",
+    "categoryId": "dias",
+    "answer": "Miércoles",
+    "prompt": "Haz la letra M y añade un pequeño movimiento lateral o diagonal."
   },
-  { 
-    "palabra": "Comer", 
-    "mediaUrl": "https://placehold.co/400x300/2A3B4D/FFFFFF?text=Seña+de+Comer", 
-    "descripcion": "Acción de ingerir alimentos."
+  {
+    "id": "q04",
+    "categoryId": "dias",
+    "answer": "Jueves",
+    "prompt": "Forma la letra J con el índice extendido y los demás dedos doblados."
   },
-  { 
-    "palabra": "Mamá", 
-    "mediaUrl": "https://placehold.co/400x300/2A3B4D/FFFFFF?text=Seña+de+Mamá", 
-    "descripcion": "Figura materna en la familia."
+  {
+    "id": "q05",
+    "categoryId": "dias",
+    "answer": "Viernes",
+    "prompt": "Forma la letra V con el índice y el medio extendidos, como una señal de paz."
   },
-  { 
-    "palabra": "Papá", 
-    "mediaUrl": "https://placehold.co/400x300/2A3B4D/FFFFFF?text=Seña+de+Papá", 
-    "descripcion": "Figura paterna en la familia."
+  {
+    "id": "q06",
+    "categoryId": "dias",
+    "answer": "Sábado",
+    "prompt": "Cierra la mano formando un puño, como señal de descanso al final de la semana."
   },
-  { 
-    "palabra": "Uno", 
-    "mediaUrl": "https://placehold.co/400x300/2A3B4D/FFFFFF?text=Seña+de+Uno", 
-    "descripcion": "El número 1."
+  {
+    "id": "q07",
+    "categoryId": "dias",
+    "answer": "Domingo",
+    "prompt": "Abre ambas manos con los dedos extendidos y las palmas hacia arriba."
   },
-  { 
-    "palabra": "Dos", 
-    "mediaUrl": "https://placehold.co/400x300/2A3B4D/FFFFFF?text=Seña+de+Dos", 
-    "descripcion": "El número 2."
+  {
+    "id": "q08",
+    "categoryId": "saludos",
+    "answer": "Hola",
+    "prompt": "Abre la mano con la palma al frente y muévela de un lado a otro a la altura del rostro."
   },
-  { 
-    "palabra": "A", 
-    "mediaUrl": "https://placehold.co/400x300/2A3B4D/FFFFFF?text=Seña+de+A", 
-    "descripcion": "Primera letra del alfabeto."
+  {
+    "id": "q09",
+    "categoryId": "saludos",
+    "answer": "Buenos días",
+    "prompt": "Primero saluda con «hola» y luego forma una L con la mano no dominante sobre el brazo contrario."
   },
-  { 
-    "palabra": "B", 
-    "mediaUrl": "https://placehold.co/400x300/2A3B4D/FFFFFF?text=Seña+de+B", 
-    "descripcion": "Segunda letra del alfabeto."
+  {
+    "id": "q10",
+    "categoryId": "saludos",
+    "answer": "Adiós",
+    "prompt": "Levanta la mano abierta y muévela de un lado a otro, igual que un saludo, pero al terminar una conversación."
+  },
+  {
+    "id": "q11",
+    "categoryId": "saludos",
+    "answer": "Gracias",
+    "prompt": "Coloca la punta de los dedos sobre el mentón y haz un movimiento suave hacia adelante y un poco hacia abajo."
+  },
+  {
+    "id": "q12",
+    "categoryId": "comidas",
+    "answer": "Leche",
+    "prompt": "Coloca el puño cerca de la boca, como si ordeñaras una vaca."
+  },
+  {
+    "id": "q13",
+    "categoryId": "comidas",
+    "answer": "Cereal",
+    "prompt": "Usa la mano dominante con los dedos juntos y estirados como una cuchara, llevando el movimiento hacia la boca."
+  },
+  {
+    "id": "q14",
+    "categoryId": "comidas",
+    "answer": "Pan",
+    "prompt": "Una mano queda horizontal como una tabla y la otra hace un movimiento de corte sobre la palma."
+  },
+  {
+    "id": "q15",
+    "categoryId": "comidas",
+    "answer": "Huevo",
+    "prompt": "Une los dedos índice y pulgar de ambas manos, una sobre otra."
+  },
+  {
+    "id": "q16",
+    "categoryId": "colores",
+    "answer": "Rojo",
+    "prompt": "Es el color de la sangre y de frutas como la fresa."
+  },
+  {
+    "id": "q17",
+    "categoryId": "colores",
+    "answer": "Verde",
+    "prompt": "Es el color de las hojas y de la mayoría de las plantas."
+  },
+  {
+    "id": "q18",
+    "categoryId": "colores",
+    "answer": "Azul",
+    "prompt": "Es el color del cielo despejado y del mar profundo."
+  },
+  {
+    "id": "q19",
+    "categoryId": "familia",
+    "answer": "Mamá",
+    "prompt": "Es la persona que te dio la vida y suele acompañarte al crecer."
+  },
+  {
+    "id": "q20",
+    "categoryId": "familia",
+    "answer": "Papá",
+    "prompt": "Es la figura paterna de la familia."
+  },
+  {
+    "id": "q21",
+    "categoryId": "familia",
+    "answer": "Hermano",
+    "prompt": "Palabra para nombrar al hijo de tus padres además de ti."
   }
 ]

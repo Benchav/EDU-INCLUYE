@@ -1,101 +1,147 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { getCategories } from '../services/api';
-import '../styles/Glosario.css'; // Usaremos el CSS actualizado
+import React, { useEffect, useMemo, useState } from 'react';
+import { FaMagnifyingGlass, FaXmark } from 'react-icons/fa6';
+import PageIntro from '../components/PageIntro';
+import CategoryCard from '../components/CategoryCard';
+import { categoriesWithCounts } from '../lib/catalog';
+import { categoryStats } from '../lib/learning';
 
-function getYoutubeEmbedUrl(url) {
-  if (!url) return null; 
-  const shorts = url.match(/youtube\.com\/shorts\/([\w-]+)/);
-  const watch  = url.match(/(?:watch\?v=|youtu\.be\/)([\w-]+)/);
-  const id = (shorts && shorts[1]) || (watch && watch[1]);
-  return id ? `https://www.youtube.com/embed/${id}` : null;
-}
+const FILTERS = [
+  { id: 'all', label: 'Todas' },
+  { id: 'fresh', label: 'Sin empezar' },
+  { id: 'progress', label: 'En curso' },
+  { id: 'done', label: 'Completadas' },
+];
 
 export default function Glosario() {
-  const [filtro, setFiltro] = useState('');
-  const [items, setItems]   = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError]     = useState(null);
-  const token = localStorage.getItem('token');
-  const navigate = useNavigate();
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState('all');
 
   useEffect(() => {
-    if (!token) {
-      setError('No estás autenticado');
-      setLoading(false);
-      return;
-    }
-    getCategories()
-      .then(data => setItems(data))
-      .catch(err => {
-        console.error('Error al cargar categorías:', err);
-        setError('No se pudo cargar las categorías');
-      })
-      .finally(() => setLoading(false));
-  }, [token]);
+    document.title = 'Categorías · EduIncluye';
+  }, []);
 
-  if (loading) return <p className="glosario__msg">Cargando categorías…</p>;
-  if (error)   return <p className="glosario__msg glosario__error">{error}</p>;
-
-  const filtrados = items.filter(cat =>
-    cat.name.toLowerCase().includes(filtro.toLowerCase())
+  const cats = useMemo(
+    () =>
+      categoriesWithCounts().map((category) => ({
+        ...category,
+        stats: categoryStats(category.id),
+      })),
+    [],
   );
 
-  const handleClick = (catId) => {
-    navigate(`/curso?cat=${catId}`);
-  };
+  const normalized = query.trim().toLowerCase();
+  const filtered = cats.filter((category) => {
+    const matchesQuery =
+      !normalized ||
+      `${category.name} ${category.shortName} ${category.description} ${category.eyebrow}`
+        .toLowerCase()
+        .includes(normalized);
+    const pct = category.stats.percent;
+    const matchesFilter =
+      filter === 'all' ||
+      (filter === 'fresh' && pct === 0) ||
+      (filter === 'progress' && pct > 0 && pct < 100) ||
+      (filter === 'done' && pct === 100);
+    return matchesQuery && matchesFilter;
+  });
+
+  const totalSeen = cats.reduce((acc, category) => acc + category.stats.seen, 0);
+  const totalContents = cats.reduce((acc, category) => acc + category.count, 0);
 
   return (
-    <section className="glosario">
-      
-      <h2 className="glosario__title">Categorías</h2>
-      <input
-        className="glosario__search"
-        type="text"
-        placeholder="Buscar categoría..."
-        value={filtro}
-        onChange={e => setFiltro(e.target.value)}
+    <div className="page glossario-page">
+      <PageIntro
+        kicker="VOCABULARIO EN SEÑAS"
+        title={
+          <>
+            Elige una categoría.<br />
+            <em>Aprende a tu ritmo.</em>
+          </>
+        }
+        subtitle="Ocho mundos de vocabulario cotidiano con video, explicación y seguimiento. Empieza por lo que más uses y avanza desde ahí."
+        actions={
+          <div className="glossary-progress card card--tight">
+            <p className="mono">TU AVANCE</p>
+            <strong>
+              {totalSeen}
+              <span>/{totalContents}</span>
+            </strong>
+            <p>señas vistas en total</p>
+          </div>
+        }
       />
 
-      <div className="glosario__grid">
-        {filtrados.map(g => {
-          const embedUrl = getYoutubeEmbedUrl(g.video);
-          
-          return (
-            <div key={g.id} className="glosario__item">
-              
-              {/* VIDEO O PLACEHOLDER */}
-              {embedUrl ? (
-                <div className="glosario__video">
-                  <iframe
-                    src={embedUrl}
-                    title={`Video de ${g.name}`}
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
-              ) : (
-                <div className="glosario__video_placeholder"></div>
-              )}
-
-              {/* ----- ¡CAMBIO AQUÍ! ----- */}
-              {/* Agrupamos el título y el botón */}
-              <div className="glosario__item-content">
-                <h4 className="glosario__item-title">{g.name}</h4>
-                <button 
-                  className="glosario__item-ver"
-                  onClick={() => handleClick(g.id)}
-                >
-                  VER
-                </button>
-              </div>
-              {/* ----- FIN DEL CAMBIO ----- */}
-
-            </div>
-          );
-        })}
+      <div className="toolbar">
+        <div className="search-box">
+          <FaMagnifyingGlass className="search-box__icon" aria-hidden="true" />
+          <input
+            type="search"
+            placeholder="Buscar por nombre, tema o descripción…"
+            aria-label="Buscar categorías"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          {query && (
+            <button
+              type="button"
+              className="search-box__clear"
+              onClick={() => setQuery('')}
+              aria-label="Limpiar búsqueda"
+            >
+              <FaXmark />
+            </button>
+          )}
+        </div>
+        <div className="filter-chips" role="group" aria-label="Filtrar por avance">
+          {FILTERS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`chip-btn ${filter === item.id ? 'is-active' : ''}`}
+              aria-pressed={filter === item.id}
+              onClick={() => setFilter(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
       </div>
-    </section>
+
+      <p className="results-line" aria-live="polite">
+        Mostrando <strong>{filtered.length}</strong> de {cats.length} categorías
+        {normalized ? ` para “${query.trim()}”` : ''}
+      </p>
+
+      {filtered.length ? (
+        <div className="category-grid">
+          {filtered.map((category) => (
+            <CategoryCard
+              key={category.id}
+              category={category}
+              count={category.count}
+              stats={category.stats}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="empty-state">
+          <span className="empty-state__icon">
+            <FaMagnifyingGlass />
+          </span>
+          <h2>No encontramos esa categoría</h2>
+          <p>Prueba con otra palabra o vuelve a mostrar todas las categorías.</p>
+          <button
+            type="button"
+            className="btn btn--primary"
+            onClick={() => {
+              setQuery('');
+              setFilter('all');
+            }}
+          >
+            Ver todas
+          </button>
+        </div>
+      )}
+    </div>
   );
 }

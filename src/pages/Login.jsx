@@ -1,126 +1,144 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';  
-import { signIn } from '../services/authService';
-import '../styles/Login.css';
+import { Link, useNavigate } from 'react-router-dom';
+import { FaEye, FaEyeSlash, FaLock, FaEnvelope, FaArrowRight } from 'react-icons/fa6';
+import AuthShell from '../components/AuthShell';
+import { useAuth } from '../hooks/useAuth';
+import { DEMO_USER, getPrefs, setPrefs } from '../lib/storage';
+import { toast } from '../lib/toast';
 
 export default function Login() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState('');
+  const { login } = useAuth();
+  const prefs = getPrefs();
+  const [email, setEmail] = useState(prefs.lastEmail || '');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [remember, setRemember] = useState(Boolean(prefs.lastEmail));
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError(null);
-    setLoading(true);
+  const finish = (session, message) => {
+    if (remember) setPrefs({ lastEmail: session.email });
+    else setPrefs({ lastEmail: '' });
+    toast(message, {
+      tone: 'success',
+      description: `Hola, ${session.name.split(' ')[0]}. Tu progreso te espera.`,
+    });
+    navigate('/home', { replace: true });
+  };
 
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    setError('');
     try {
-      const token = await signIn(email, password);
-      if (!token) {
-        throw new Error('No se recibió un token de la API.');
-      }
-      navigate('/home');
+      const session = login(email, password);
+      finish(session, 'Sesión iniciada');
     } catch (err) {
-      console.error('Error en Login.jsx:', err);
-      setError(err.message || 'Usuario o contraseña incorrectos. Por favor, inténtelo de nuevo.');
-    } finally {
-      setLoading(false);
+      setError(err.message || 'No se pudo iniciar sesión.');
+    }
+  };
+
+  const handleDemo = () => {
+    setError('');
+    try {
+      const session = login(DEMO_USER.email, DEMO_USER.password);
+      finish(session, 'Entraste con la cuenta demo');
+    } catch (err) {
+      setError(err.message || 'No se pudo iniciar con la demo.');
     }
   };
 
   return (
-    <div className="login-container">
-      <div className="login-card">
-        <div className="login-header">
-          <div className="login-logo">
-            <img 
-              src="https://i.ibb.co/LyxKpZD/logo.png" 
-              alt="User Icon" 
-            />
-          </div>
-          <h2>Bienvenido a EDU-INCLUYE</h2>
-          <p>Inicia sesión para continuar</p>
-        </div>
+    <AuthShell>
+      <div className="auth-form">
+        <p className="kicker">01 · ACCESO</p>
+        <h1>
+          Bienvenido de nuevo.<span className="title-dot">.</span>
+        </h1>
+        <p className="auth-form__sub">
+          Entra para continuar con tus señas, tu práctica y tus favoritos.
+        </p>
 
-        <form className="login-form" onSubmit={handleSubmit}>
-          {error && <div className="login-error">{error}</div>}
+        <form onSubmit={handleSubmit} noValidate>
+          {error && (
+            <p className="form-alert" role="alert">
+              {error}
+            </p>
+          )}
 
-          <div className="input-group">
+          <div className="field">
             <label htmlFor="email">Correo</label>
-            <div className="input-with-icon">
+            <div className="input-icon-wrap">
+              <FaEnvelope className="input-icon" aria-hidden="true" />
               <input
-                type="email"
                 id="email"
+                type="email"
+                autoComplete="email"
+                placeholder="tu@correo.com"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                placeholder="correo@gmail.com"
+                onChange={(event) => setEmail(event.target.value)}
               />
-              <svg className="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-              </svg>
             </div>
           </div>
 
-          <div className="input-group">
-            <label htmlFor="password">Contraseña</label>
-            <div className="input-with-icon">
+          <div className="field">
+            <div className="field__label-row">
+              <label htmlFor="password">Contraseña</label>
+            </div>
+            <div className="input-icon-wrap">
+              <FaLock className="input-icon" aria-hidden="true" />
               <input
-                type={showPassword ? "text" : "password"}
                 id="password"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="current-password"
+                placeholder="Escribe tu contraseña"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                placeholder="••••••••"
+                onChange={(event) => setPassword(event.target.value)}
               />
-              <svg className="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
-              </svg>
-              <button 
-                type="button" 
-                className="toggle-password"
-                onClick={() => setShowPassword(!showPassword)}
+              <button
+                type="button"
+                className="input-action"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
               >
-                {showPassword ? (
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                    <path d="M12 6.5c3.79 0 7.17 2.13 8.82 5.5-1.65 3.37-5.02 5.5-8.82 5.5s-7.17-2.13-8.82-5.5C4.83 8.63 8.21 6.5 12 6.5m0-2C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 5a2.5 2.5 0 010 5 2.5 2.5 0 010-5m0-2c-2.48 0-4.5 2.02-4.5 4.5s2.02 4.5 4.5 4.5 4.5-2.02 4.5-4.5-2.02-4.5-4.5-4.5z"/>
-                  </svg>
-                ) : (
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                    <path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.804 11.804 0 001 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/>
-                  </svg>
-                )}
+                {showPassword ? <FaEyeSlash /> : <FaEye />}
               </button>
             </div>
           </div>
 
-          <div className="login-options">
-            <label className="remember-me">
-              <input type="checkbox" />
-              <span>Recordarme</span>
-            </label>
-            <a href="#" className="forgot-password">¿Olvidaste tu contraseña?</a>
-          </div>
+          <label className="checkbox-row">
+            <input
+              type="checkbox"
+              checked={remember}
+              onChange={(event) => setRemember(event.target.checked)}
+            />
+            <span>Recordar mi correo en este dispositivo</span>
+          </label>
 
-          <button type="submit" disabled={loading} className="login-button">
-            {loading ? (
-              <>
-                <span className="spinner"></span>
-                Procesando...
-              </>
-            ) : (
-              'Iniciar Sesión'
-            )}
+          <button type="submit" className="btn btn--primary btn--lg btn--block">
+            Iniciar sesión <FaArrowRight size={13} />
           </button>
-
-          <div className="signup-link">
-            ¿No tienes una cuenta?{' '}
-            <Link to="/register">Regístrate</Link>
-          </div>
         </form>
+
+        <div className="demo-box">
+          <div>
+            <p className="kicker">CUENTA DEMO</p>
+            <div className="demo-box__creds">
+              <span><span className="mono">Correo</span> demo@edu-incluye.app</span>
+              <span><span className="mono">Contraseña</span> demo1234</span>
+            </div>
+          </div>
+          <button type="button" className="btn btn--soft btn--sm" onClick={handleDemo}>
+            Probar la demo
+          </button>
+        </div>
+
+        <p className="auth-form__foot">
+          ¿Aún no tienes cuenta? <Link to="/register">Crear cuenta local</Link>
+        </p>
+        <p className="auth-form__note">
+          Sin servidores: tus datos y tu avance viven solo en este navegador.
+        </p>
       </div>
-    </div>
+    </AuthShell>
   );
 }

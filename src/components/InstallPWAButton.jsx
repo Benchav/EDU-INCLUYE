@@ -1,54 +1,27 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
 export default function InstallPWAButton() {
   const [installPrompt, setInstallPrompt] = useState(null);
 
   useEffect(() => {
- 
-    const handleBeforeInstallPrompt = (e) => {
-      e.preventDefault(); 
-      setInstallPrompt(e); 
+    const handleBeforeInstallPrompt = (event) => {
+      event.preventDefault();
+      setInstallPrompt(event);
     };
-
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-
-    return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-    };
+    return () => window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
   }, []);
 
+  if (!installPrompt) return null;
+
   const handleInstallClick = async () => {
-    if (!installPrompt) {
-      return;
-    }
-    
- 
-    const result = await installPrompt.prompt();
-    
-    
+    await installPrompt.prompt();
     setInstallPrompt(null);
   };
 
-
-  if (!installPrompt) {
-    return null;
-  }
-
-
   return (
-    <button
-      className="header__nav-link" 
-      onClick={handleInstallClick}
-      title="Instalar la aplicación en tu dispositivo"
-      style={{
-        background: 'var(--color-secondary)', 
-        color: 'white', 
-        fontWeight: '700',
-        borderRadius: 'var(--radius-md)',
-        margin: '0.5rem 1rem'
-      }}
-    >
-      Descargar App
+    <button type="button" className="btn btn--soft btn--sm topbar__install" onClick={handleInstallClick}>
+      Instalar app
     </button>
   );
 }
