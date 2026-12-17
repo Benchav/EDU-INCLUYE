@@ -125,8 +125,11 @@ portada y botón «Ver video»), con enlace alternativo a YouTube. Los datos que
 - [x] **E7 · QA, PWA y despliegue**: `npm test` 10/10, `npm run lint` sin errores, `build` OK;
   **30/30** rutas × 390/768/1440 sin overflow; nav inferior visible ≤920 px (78 px, pestañas de
   65 px) y oculta en 1440; holgura de 26 px sobre la nav al final del scroll móvil; manifest e
-  iconos 192/512 responden 200; SW y caché limpiados antes de medir el build nuevo; merge y
-  deploy pendientes de verificación al cierre.
+  iconos 192/512 responden 200; SW y caché limpiados antes de medir el build nuevo.
+  Integración: commit funcional `063d0c7` + docs `445e57b`; merge `--no-ff` `8066b5f` en
+  `master`; deploy de producción Ready `edu-incluye-jhgl5rhs5-benchavs-projects.vercel.app`
+  (14 s), producción sirviendo `assets/index-CP6VmPpf.js` / `assets/index-CIZhAWI3.css`,
+  verificado en navegador a 1440 y 390 con cero peticiones al backend.
 
 ## Validación
 
@@ -143,3 +146,15 @@ portada y botón «Ver video»), con enlace alternativo a YouTube. Los datos que
   merge o volver a `1869160` y push.
 - Los videos de YouTube dependen de red; los reproductores se cargan solo al pulsar y siempre
   hay enlace externo. El diccionario PDF sigue servido desde `public/`.
+
+## Estado
+
+- [x] E1–E7 completadas el 2026-12-17.
+- Evidencia de QA: `npm test` 10/10; `npm run lint` 0 errores; `npm run build` OK; 30/30 rutas ×
+  viewport sin overflow; holgura móvil de 26 px sobre la nav inferior; 0 peticiones a `/api`;
+  manifest e iconos 200.
+- Capturas: `~/workspace/edu-v2-*.png` (login, home, categorías, curso, práctica, recursos,
+  perfil, contacto) y `edu-v2-prod-*.png` (producción 1440/390).
+- Producción: https://edu-incluye.vercel.app — deployment Ready
+  `edu-incluye-jhgl5rhs5-benchavs-projects.vercel.app`, assets
+  `index-CP6VmPpf.js` / `index-CIZhAWI3.css`, verificado en navegador el 2026-12-17.
