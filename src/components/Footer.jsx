@@ -1,54 +1,37 @@
-import React, { useState, useEffect } from 'react'; 
-import { NavLink, useLocation } from 'react-router-dom'; 
-import { 
-  HiOutlineHome, 
-  HiOutlineViewGrid, 
-  HiOutlineBookOpen, 
-  HiOutlinePencilAlt, 
-  HiOutlineCollection 
-} from 'react-icons/hi';
-import '../styles/Footer.css'; 
+import React from 'react';
+import { Link } from 'react-router-dom';
+import BrandMark from './BrandMark';
 
 export default function Footer() {
-
-  const location = useLocation(); 
-  const [isLogged, setIsLogged] = useState(!!localStorage.getItem('token')); 
-
-  useEffect(() => {
-    setIsLogged(!!localStorage.getItem('token'));
-  }, [location.pathname]);
-
-
-
-  if (!isLogged) {
-    return null; 
-  }
-
   return (
-    <footer className="footer-nav">
-      
-      <NavLink to="/home" className="footer-nav__link" end>
-        <HiOutlineHome className="footer-nav__icon" />
-        <span className="footer-nav__text">Home</span>
-      </NavLink>
-
-      <NavLink to="/glosario" className="footer-nav__link">
-        <HiOutlineViewGrid className="footer-nav__icon" />
-        <span className="footer-nav__text">Categorías</span>
-      </NavLink>
-
-      {/* Cursos link removed from footer to avoid showing in mobile nav */}
-
-      <NavLink to="/practica" className="footer-nav__link">
-        <HiOutlinePencilAlt className="footer-nav__icon" />
-        <span className="footer-nav__text">Practica</span>
-      </NavLink>
-
-      <NavLink to="/recursos" className="footer-nav__link">
-        <HiOutlineCollection className="footer-nav__icon" />
-        <span className="footer-nav__text">Recursos</span>
-      </NavLink>
-
+    <footer className="site-footer">
+      <div className="shell site-footer__inner">
+        <div className="site-footer__brand">
+          <Link to="/home" className="brand brand--footer">
+            <BrandMark size={36} decorative />
+            <span className="brand__text">
+              <strong>
+                EduIncluye<span className="brand__dot">.</span>
+              </strong>
+              <span>Aprender sin barreras</span>
+            </span>
+          </Link>
+          <p>
+            Vocabulario, videos y práctica de Lengua de Señas Nicaragüense para aprender a tu
+            ritmo, desde cualquier dispositivo.
+          </p>
+        </div>
+        <nav className="site-footer__links" aria-label="Enlaces del pie">
+          <Link to="/glosario">Categorías</Link>
+          <Link to="/practica">Práctica</Link>
+          <Link to="/recursos">Recursos</Link>
+          <Link to="/perfil">Mi progreso</Link>
+          <Link to="/contacto">Contacto</Link>
+        </nav>
+        <p className="site-footer__note">
+          Proyecto educativo · Todo tu progreso se guarda solo en este navegador.
+        </p>
+      </div>
     </footer>
   );
 }

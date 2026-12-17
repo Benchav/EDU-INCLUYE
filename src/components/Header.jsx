@@ -1,94 +1,87 @@
-// src/components/Header.jsx
-import React, { useState, useEffect } from 'react'; // ¡CAMBIO!
-import { NavLink, useNavigate, useLocation } from 'react-router-dom'; // ¡CAMBIO!
-import '../styles/Header.css'; 
+import React from 'react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { FaRightFromBracket } from 'react-icons/fa6';
+import BrandMark from './BrandMark';
 import InstallPWAButton from './InstallPWAButton';
+import { useAuth } from '../hooks/useAuth';
+import { toast } from '../lib/toast';
+
+const LINKS = [
+  { to: '/home', label: 'Inicio' },
+  { to: '/glosario', label: 'Categorías' },
+  { to: '/practica', label: 'Practicar' },
+  { to: '/recursos', label: 'Recursos' },
+];
+
+function initials(name = '') {
+  return name
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join('');
+}
 
 export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
-  
-  // --- ¡LÓGICA MEJORADA! ---
-  const location = useLocation(); // 1. Obtiene la ubicación actual
-  const [isLogged, setIsLogged] = useState(!!localStorage.getItem('token')); // 2. Crea un estado
+  if (!user) return null;
 
-  // 3. Este "efecto" se ejecuta CADA VEZ que la ruta (location.pathname) cambia
-  useEffect(() => {
-    setIsLogged(!!localStorage.getItem('token'));
-  }, [location.pathname]);
-  // --- FIN DE LA MEJORA ---
-
-  const toggleMenu = () => setMenuOpen(prev => !prev);
-  const closeMenu = () => setMenuOpen(false); 
+  const firstName = user.name.split(' ')[0];
 
   const handleLogout = () => {
-    localStorage.removeItem('token');
-    setIsLogged(false); // ¡CAMBIO! Actualiza el estado al salir
-    closeMenu();
-    navigate('/', { replace: true }); 
+    logout();
+    toast('Sesión cerrada', { description: 'Tu progreso queda guardado en este navegador.' });
+    navigate('/', { replace: true });
   };
 
   return (
-    <header className="header">
-      <div className="header__content">
-        
-        <NavLink 
-          to={isLogged ? "/home" : "/"} 
-          className="header__logo-link"
-          onClick={closeMenu}
-        >
-          <img 
-            src="https://i.ibb.co/LyxKpZD/logo.png" 
-            alt="EDU-INCLUYE Logo" 
-            className="header__logo-img" 
-          />
-          <span className="header__logo-text">EDU-INCLUYE</span>
-        </NavLink>
+    <header className="topbar">
+      <div className="topbar__inner shell">
+        <Link to="/home" className="brand" aria-label="EduIncluye, ir al inicio">
+          <BrandMark size={42} decorative />
+          <span className="brand__text">
+            <strong>
+              EduIncluye<span className="brand__dot">.</span>
+            </strong>
+            <span>Lengua de Señas Nicaragüense</span>
+          </span>
+        </Link>
 
-        <button
-          className={`header__toggle ${menuOpen ? 'is-active' : ''}`}
-          onClick={toggleMenu}
-          aria-label="Menú"
-        >
-          <span className="bar" />
-          <span className="bar" />
-          <span className="bar" />
-        </button>
-
-        {/* Ahora el menú reaccionará al estado "isLogged" */}
-        <nav className={`header__nav ${menuOpen ? 'open' : ''}`}>
-          {isLogged ? (
-            <>
-              <NavLink to="/home" end className="header__nav-link" onClick={closeMenu}>Home</NavLink>
-              <NavLink to="/glosario" className="header__nav-link" onClick={closeMenu}>Categorías</NavLink>
-              <NavLink to="/practica" className="header__nav-link" onClick={closeMenu}>Practica</NavLink>
-              <NavLink to="/recursos" className="header__nav-link" onClick={closeMenu}>Recursos</NavLink>
-              
-              <InstallPWAButton />
-
-              <button
-                className="header__nav-button header__nav-button--secondary"
-                onClick={handleLogout}
-              >
-                Salir
-              </button>
-            </>
-          ) : (
-            <>
-              <NavLink to="/" className="header__nav-link" onClick={closeMenu}>Iniciar Sesión</NavLink>
-              
-              <InstallPWAButton />
-
-              <NavLink 
-                to="/register" 
-                className="header__nav-button header__nav-button--primary" 
-                onClick={closeMenu}
-              >
-                Registrarse
-              </NavLink>
-            </>
-          )}
+        <nav className="topnav" aria-label="Navegación principal">
+          {LINKS.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              className={({ isActive }) => `topnav__link ${isActive ? 'is-active' : ''}`}
+            >
+              {link.label}
+            </NavLink>
+          ))}
+          <NavLink
+            to="/contacto"
+            className={({ isActive }) => `topnav__link ${isActive ? 'is-active' : ''}`}
+          >
+            Contacto
+          </NavLink>
         </nav>
+
+        <div className="topbar__actions">
+          <InstallPWAButton />
+          <Link to="/perfil" className="user-chip" aria-label={`Mi perfil: ${user.name}`}>
+            <span className="avatar avatar--sm">{initials(user.name)}</span>
+            <span className="user-chip__name">{firstName}</span>
+          </Link>
+          <button
+            type="button"
+            className="icon-btn topbar__logout"
+            onClick={handleLogout}
+            aria-label="Cerrar sesión"
+            title="Cerrar sesión"
+          >
+            <FaRightFromBracket />
+          </button>
+        </div>
       </div>
     </header>
   );

@@ -1,0 +1,457 @@
+[
+  {
+    "id": "senas-frases-de-uso-diario",
+    "name": "Frases de uso diario",
+    "categoryId": "senas",
+    "order": 1,
+    "description": "Combina saludos, cortesía y vocabulario para armar tus primeras oraciones en LSN."
+  },
+  {
+    "id": "dias-lunes",
+    "name": "Lunes",
+    "categoryId": "dias",
+    "order": 1,
+    "description": "Forma la letra L con la mano dominante (índice y pulgar extendidos formando un ángulo recto.)"
+  },
+  {
+    "id": "dias-martes",
+    "name": "Martes",
+    "categoryId": "dias",
+    "order": 2,
+    "description": "Forma la letra M (tres dedos extendidos: índice, medio y anular; pulgar y meñique doblados)."
+  },
+  {
+    "id": "dias-miercoles",
+    "name": "Miércoles",
+    "categoryId": "dias",
+    "order": 3,
+    "description": "Haz la letra M nuevamente, pero esta vez realiza un pequeño movimiento en dirección lateral o diagonal."
+  },
+  {
+    "id": "dias-jueves",
+    "name": "Jueves",
+    "categoryId": "dias",
+    "order": 4,
+    "description": "Forma la letra J con la mano (índice extendido, los demás dedos doblados)."
+  },
+  {
+    "id": "dias-viernes",
+    "name": "Viernes",
+    "categoryId": "dias",
+    "order": 5,
+    "description": "Forma la letra V (índice y medio extendidos como señal de paz)."
+  },
+  {
+    "id": "dias-sabado",
+    "name": "Sábado",
+    "categoryId": "dias",
+    "order": 6,
+    "description": "Cierra la mano formando un puño (puede representar descanso o el final de la semana)."
+  },
+  {
+    "id": "dias-domingo",
+    "name": "Domingo",
+    "categoryId": "dias",
+    "order": 7,
+    "description": "Abre ambas manos con los dedos extendidos y palmas hacia arriba."
+  },
+  {
+    "id": "numeros-1",
+    "name": "1",
+    "categoryId": "numeros",
+    "order": 1,
+    "description": "Número 1 en LSN: práctica de configuración manual, conteo y edad."
+  },
+  {
+    "id": "numeros-2",
+    "name": "2",
+    "categoryId": "numeros",
+    "order": 2,
+    "description": "Número 2 en LSN: práctica de configuración manual, conteo y edad."
+  },
+  {
+    "id": "numeros-3",
+    "name": "3",
+    "categoryId": "numeros",
+    "order": 3,
+    "description": "Número 3 en LSN: práctica de configuración manual, conteo y edad."
+  },
+  {
+    "id": "numeros-4",
+    "name": "4",
+    "categoryId": "numeros",
+    "order": 4,
+    "description": "Número 4 en LSN: práctica de configuración manual, conteo y edad."
+  },
+  {
+    "id": "numeros-5",
+    "name": "5",
+    "categoryId": "numeros",
+    "order": 5,
+    "description": "Número 5 en LSN: práctica de configuración manual, conteo y edad."
+  },
+  {
+    "id": "numeros-6",
+    "name": "6",
+    "categoryId": "numeros",
+    "order": 6,
+    "description": "Número 6 en LSN: práctica de configuración manual, conteo y edad."
+  },
+  {
+    "id": "numeros-7",
+    "name": "7",
+    "categoryId": "numeros",
+    "order": 7,
+    "description": "Número 7 en LSN: práctica de configuración manual, conteo y edad."
+  },
+  {
+    "id": "numeros-8",
+    "name": "8",
+    "categoryId": "numeros",
+    "order": 8,
+    "description": "Número 8 en LSN: práctica de configuración manual, conteo y edad."
+  },
+  {
+    "id": "numeros-9",
+    "name": "9",
+    "categoryId": "numeros",
+    "order": 9,
+    "description": "Número 9 en LSN: práctica de configuración manual, conteo y edad."
+  },
+  {
+    "id": "numeros-10",
+    "name": "10",
+    "categoryId": "numeros",
+    "order": 10,
+    "description": "Número 10 en LSN: práctica de configuración manual, conteo y edad."
+  },
+  {
+    "id": "colores-rojo",
+    "name": "Rojo",
+    "categoryId": "colores",
+    "order": 1,
+    "description": "Color rojo: amplía tu vocabulario visual para describir objetos, ropa y alimentos."
+  },
+  {
+    "id": "colores-verde",
+    "name": "Verde",
+    "categoryId": "colores",
+    "order": 2,
+    "description": "Color verde: úsalo para describir plantas, frutas y paisajes."
+  },
+  {
+    "id": "colores-amarillo",
+    "name": "Amarillo",
+    "categoryId": "colores",
+    "order": 3,
+    "description": "Color amarillo: practica la seña y describe objetos de tu entorno."
+  },
+  {
+    "id": "colores-naranja",
+    "name": "Naranja",
+    "categoryId": "colores",
+    "order": 4,
+    "description": "Color naranja: una seña útil para describir frutas y objetos cotidianos."
+  },
+  {
+    "id": "colores-azul",
+    "name": "Azul",
+    "categoryId": "colores",
+    "order": 5,
+    "description": "Color azul: practica la seña y describe el cielo o la ropa."
+  },
+  {
+    "id": "colores-blanco",
+    "name": "Blanco",
+    "categoryId": "colores",
+    "order": 6,
+    "description": "Color blanco: completa los colores básicos para describir con más precisión."
+  },
+  {
+    "id": "comidas-leche",
+    "name": "Leche",
+    "categoryId": "comidas",
+    "order": 1,
+    "description": "Coloca el puño cerca de la boca, como si ordeñaras una vaca."
+  },
+  {
+    "id": "comidas-cereal",
+    "name": "Cereal",
+    "categoryId": "comidas",
+    "order": 2,
+    "description": "Usa la mano dominante con los dedos juntos y estirados, como una cuchara, y lleva el movimiento hacia la boca de forma repetida."
+  },
+  {
+    "id": "comidas-pan",
+    "name": "Pan",
+    "categoryId": "comidas",
+    "order": 3,
+    "description": "Una mano queda horizontal como tabla y la mano dominante hace un movimiento de corte sobre la palma, como si cortaras pan."
+  },
+  {
+    "id": "comidas-huevo",
+    "name": "Huevo",
+    "categoryId": "comidas",
+    "order": 4,
+    "description": "Une los dedos índice y pulgar de ambas manos, una sobre otra."
+  },
+  {
+    "id": "saludos-hola",
+    "name": "Hola",
+    "categoryId": "saludos",
+    "order": 1,
+    "description": "Abre la mano (palma hacia el frente) y muévela de un lado a otro a la altura del rostro."
+  },
+  {
+    "id": "saludos-buenos-dias",
+    "name": "Buenos días",
+    "categoryId": "saludos",
+    "order": 2,
+    "description": "Primero, saluda con “hola”, luego: Coloca la mano no dominante en forma de “L” en el antebrazo (como sosteniendo un periódico)."
+  },
+  {
+    "id": "saludos-buenas-tardes",
+    "name": "Buenas tardes",
+    "categoryId": "saludos",
+    "order": 3,
+    "description": "Coloca la mano no dominante extendida (como una superficie).La mano dominante la cubre parcialmente en un movimiento hacia abajo."
+  },
+  {
+    "id": "saludos-adios",
+    "name": "Adiós",
+    "categoryId": "saludos",
+    "order": 4,
+    "description": "Levanta la mano abierta y muévela de un lado a otro, como “hola”, pero al final de una conversación."
+  },
+  {
+    "id": "saludos-gracias",
+    "name": "Gracias",
+    "categoryId": "saludos",
+    "order": 5,
+    "description": "Mano dominante abierta, con los dedos juntos.Coloca la punta de los dedos sobre el mentón (parte inferior de la boca).Haz un movimiento suave hacia adelante y ligeramente hacia abajo, como si enviaras un beso sin los labios."
+  },
+  {
+    "id": "familia-mama",
+    "name": "Mamá",
+    "categoryId": "familia",
+    "order": 1,
+    "description": "Seña para nombrar a la madre dentro del círculo familiar. Practícala frente al espejo junto al video de la categoría."
+  },
+  {
+    "id": "familia-papa",
+    "name": "Papá",
+    "categoryId": "familia",
+    "order": 2,
+    "description": "Seña para nombrar al padre. Repítela despacio y observa la posición de la mano en el video."
+  },
+  {
+    "id": "familia-hermano",
+    "name": "Hermano",
+    "categoryId": "familia",
+    "order": 3,
+    "description": "Seña para nombrar al hermano. Úsala junto a los nombres de tu familia."
+  },
+  {
+    "id": "familia-hermana",
+    "name": "Hermana",
+    "categoryId": "familia",
+    "order": 4,
+    "description": "Seña para nombrar a la hermana. Practica el movimiento con calma frente al espejo."
+  },
+  {
+    "id": "familia-abuelo",
+    "name": "Abuelo",
+    "categoryId": "familia",
+    "order": 5,
+    "description": "Seña para nombrar al abuelo. Mírala en el video y repítela acompañada de una frase sencilla."
+  },
+  {
+    "id": "familia-abuela",
+    "name": "Abuela",
+    "categoryId": "familia",
+    "order": 6,
+    "description": "Seña para nombrar a la abuela. Practica la seña y úsala al presentar a tu familia."
+  },
+  {
+    "id": "alfabeto-a",
+    "name": "A",
+    "categoryId": "alfabeto",
+    "order": 1,
+    "description": "Letra A del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-b",
+    "name": "B",
+    "categoryId": "alfabeto",
+    "order": 2,
+    "description": "Letra B del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-c",
+    "name": "C",
+    "categoryId": "alfabeto",
+    "order": 3,
+    "description": "Letra C del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-d",
+    "name": "D",
+    "categoryId": "alfabeto",
+    "order": 4,
+    "description": "Letra D del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-e",
+    "name": "E",
+    "categoryId": "alfabeto",
+    "order": 5,
+    "description": "Letra E del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-f",
+    "name": "F",
+    "categoryId": "alfabeto",
+    "order": 6,
+    "description": "Letra F del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-g",
+    "name": "G",
+    "categoryId": "alfabeto",
+    "order": 7,
+    "description": "Letra G del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-h",
+    "name": "H",
+    "categoryId": "alfabeto",
+    "order": 8,
+    "description": "Letra H del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-i",
+    "name": "I",
+    "categoryId": "alfabeto",
+    "order": 9,
+    "description": "Letra I del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-j",
+    "name": "J",
+    "categoryId": "alfabeto",
+    "order": 10,
+    "description": "Letra J del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-k",
+    "name": "K",
+    "categoryId": "alfabeto",
+    "order": 11,
+    "description": "Letra K del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-l",
+    "name": "L",
+    "categoryId": "alfabeto",
+    "order": 12,
+    "description": "Letra L del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-m",
+    "name": "M",
+    "categoryId": "alfabeto",
+    "order": 13,
+    "description": "Letra M del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-n",
+    "name": "N",
+    "categoryId": "alfabeto",
+    "order": 14,
+    "description": "Letra N del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-o",
+    "name": "O",
+    "categoryId": "alfabeto",
+    "order": 15,
+    "description": "Letra O del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-p",
+    "name": "P",
+    "categoryId": "alfabeto",
+    "order": 16,
+    "description": "Letra P del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-q",
+    "name": "Q",
+    "categoryId": "alfabeto",
+    "order": 17,
+    "description": "Letra Q del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-r",
+    "name": "R",
+    "categoryId": "alfabeto",
+    "order": 18,
+    "description": "Letra R del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-s",
+    "name": "S",
+    "categoryId": "alfabeto",
+    "order": 19,
+    "description": "Letra S del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-t",
+    "name": "T",
+    "categoryId": "alfabeto",
+    "order": 20,
+    "description": "Letra T del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-u",
+    "name": "U",
+    "categoryId": "alfabeto",
+    "order": 21,
+    "description": "Letra U del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-v",
+    "name": "V",
+    "categoryId": "alfabeto",
+    "order": 22,
+    "description": "Letra V del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-w",
+    "name": "W",
+    "categoryId": "alfabeto",
+    "order": 23,
+    "description": "Letra W del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-x",
+    "name": "X",
+    "categoryId": "alfabeto",
+    "order": 24,
+    "description": "Letra X del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-y",
+    "name": "Y",
+    "categoryId": "alfabeto",
+    "order": 25,
+    "description": "Letra Y del alfabeto manual nicaragüense (dactilología)."
+  },
+  {
+    "id": "alfabeto-z",
+    "name": "Z",
+    "categoryId": "alfabeto",
+    "order": 26,
+    "description": "Letra Z del alfabeto manual nicaragüense (dactilología)."
+  }
+]
