@@ -3,12 +3,9 @@ import { Link } from 'react-router-dom';
 import {
   FaArrowRight,
   FaLightbulb,
-  FaFire,
-  FaChartSimple,
   FaCircleCheck,
   FaCircleXmark,
 } from 'react-icons/fa6';
-import PageIntro from '../components/PageIntro';
 import CategoryIcon from '../components/CategoryIcon';
 import ProgressBar from '../components/ProgressBar';
 import { contents, getCategory, practica } from '../lib/catalog';
@@ -25,8 +22,14 @@ function shuffle(list) {
 }
 
 function buildOptions(question) {
+  const excluded = question.excludeOptions || [];
   const sameCat = contents
-    .filter((item) => item.categoryId === question.categoryId && item.name !== question.answer)
+    .filter(
+      (item) =>
+        item.categoryId === question.categoryId &&
+        item.name !== question.answer &&
+        !excluded.includes(item.name),
+    )
     .map((item) => item.name);
   const others = contents
     .filter(
@@ -58,7 +61,7 @@ export default function Practica() {
   const [confirmReset, setConfirmReset] = useState(false);
 
   useEffect(() => {
-    document.title = 'Practicar · EduIncluye';
+    document.title = 'Práctica visual · EduIncluye';
   }, []);
 
   const current = deck[index] || deck[0];
@@ -66,6 +69,14 @@ export default function Practica() {
   const accuracy = stats.attempts ? Math.round((stats.correct / stats.attempts) * 100) : 0;
   const progressValue = Math.round(((index + (result !== null ? 1 : 0)) / deck.length) * 100);
   const hint = `${current.answer[0].toUpperCase()}${'·'.repeat(Math.max(0, current.answer.length - 1))}`;
+
+  useEffect(() => {
+    const next = deck[(index + 1) % deck.length];
+    if (next?.image) {
+      const preload = new Image();
+      preload.src = next.image;
+    }
+  }, [deck, index]);
 
   const handleAnswer = (option) => {
     if (result !== null) return;
@@ -97,139 +108,169 @@ export default function Practica() {
 
   return (
     <div className={`page practica-page accent-${category?.accent || 'teal'}`}>
-      <PageIntro
-        kicker="PRÁCTICA DIARIA"
-        title={
-          <>
-            Entrena tu mirada.<br />
-            <em>Una seña a la vez.</em>
-          </>
-        }
-        subtitle="Lee la pista y elige la palabra correcta. Sin cronómetro y sin prisa: puedes pedir una pista cuando quieras."
-        actions={
-          <div className="mini-stat card card--tight">
-            <p className="mono">PRECISIÓN</p>
+      <header className="practice-head">
+        <div>
+          <p className="kicker">Práctica visual</p>
+          <h1>
+            Mira la seña. <em>Adivina la palabra.</em>
+          </h1>
+          <p className="practice-head__lede">
+            Ilustraciones del diccionario LSN. Sin cronómetro: puedes pedir una pista de letras
+            cuando quieras.
+          </p>
+        </div>
+        <div className="practice-head__stats" aria-label="Estadísticas de práctica">
+          <div>
+            <span>Precisión</span>
             <strong>{accuracy}%</strong>
-            <p>
-              {stats.correct} de {stats.attempts} aciertos
-            </p>
           </div>
-        }
-      />
+          <div>
+            <span>Aciertos seguidos</span>
+            <strong>{stats.streak}</strong>
+          </div>
+          <div>
+            <span>Respuestas</span>
+            <strong>{stats.attempts}</strong>
+          </div>
+        </div>
+      </header>
 
       <div className="practice-layout">
-        <section className="quiz-card card" aria-labelledby="quiz-question">
+        <section className="quiz-card panel" aria-labelledby="quiz-question">
           <header className="quiz-card__top">
-            <span className={`quiz-card__cat accent-${category?.accent || 'teal'}`}>
-              <CategoryIcon name={category?.icon || 'hand'} size={15} />
+            <span className="quiz-cat">
+              <CategoryIcon name={category?.icon || 'hand'} size={14} />
               {category?.name}
             </span>
-            <span className="mono quiz-card__counter">
+            <span className="quiz-count">
               {String(index + 1).padStart(2, '0')} / {String(deck.length).padStart(2, '0')}
             </span>
           </header>
           <ProgressBar value={progressValue} tone="accent" label="Ronda de práctica" />
 
-          <h2 id="quiz-question">¿Qué palabra corresponde a esta pista?</h2>
-          <blockquote className="quiz-clue">
-            <p>{current.prompt}</p>
-          </blockquote>
+          <figure className="quiz-sign">
+            <img
+              src={current.image}
+              alt="Ilustración de una seña en Lengua de Señas Nicaragüense"
+              width="640"
+              height="440"
+            />
+            <figcaption>Seña {String(index + 1).padStart(2, '0')} · Diccionario LSN</figcaption>
+          </figure>
 
-          {!showHint ? (
-            <button
-              type="button"
-              className="btn btn--soft btn--sm"
-              onClick={() => setShowHint(true)}
-            >
-              <FaLightbulb size={12} /> Ver pista de letras
-            </button>
-          ) : (
-            <p className="quiz-hint">
-              <FaLightbulb size={12} /> Pista de letras: empieza con{' '}
-              <strong>{current.answer[0]}</strong> y tiene {current.answer.length} letras.{' '}
-              <span className="mono">{hint}</span>
-            </p>
-          )}
+          <div className="quiz-main">
+            <h2 id="quiz-question">¿Qué palabra representa esta seña?</h2>
 
-          <div className="quiz-options" id="quiz-options">
-            {current.options.map((option) => {
-              let className = 'quiz-option';
-              if (result !== null) {
-                if (option === current.answer) className += ' is-correct';
-                else if (option === selected) className += ' is-wrong';
-              }
-              return (
-                <button
-                  key={option}
-                  type="button"
-                  className={className}
-                  onClick={() => handleAnswer(option)}
-                  disabled={result !== null}
-                >
-                  <span>{option}</span>
-                  {result !== null && option === current.answer && (
-                    <FaCircleCheck size={16} aria-hidden="true" />
-                  )}
-                  {result === false && option === selected && (
-                    <FaCircleXmark size={16} aria-hidden="true" />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          {result !== null && (
-            <div
-              className={`quiz-feedback ${result ? 'is-correct' : 'is-wrong'}`}
-              role="status"
-              aria-live="polite"
-            >
-              <div>
-                <strong>{result ? '¡Muy bien!' : `Casi: era «${current.answer}»`}</strong>
-                <p>
-                  {result
-                    ? 'Reconociste la seña. Sigue con la siguiente pregunta.'
-                    : 'Vuelve al video de la categoría si quieres repasar la explicación.'}
-                </p>
-              </div>
-              <button type="button" className="btn btn--ink" onClick={handleNext}>
-                {index + 1 >= deck.length ? 'Nueva ronda' : 'Siguiente pregunta'}{' '}
-                <FaArrowRight size={12} />
+            {!showHint ? (
+              <button
+                type="button"
+                className="btn btn--ghost btn--sm"
+                onClick={() => setShowHint(true)}
+              >
+                <FaLightbulb size={12} /> Ver pista de letras
               </button>
+            ) : (
+              <p className="quiz-hint">
+                <FaLightbulb size={12} /> Empieza con <strong>{current.answer[0]}</strong> y tiene{' '}
+                {current.answer.length} letras. <span className="mono">{hint}</span>
+              </p>
+            )}
+
+            <div className="quiz-options" id="quiz-options">
+              {current.options.map((option) => {
+                let className = 'quiz-option';
+                if (result !== null) {
+                  if (option === current.answer) className += ' is-correct';
+                  else if (option === selected) className += ' is-wrong';
+                }
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    className={className}
+                    onClick={() => handleAnswer(option)}
+                    disabled={result !== null}
+                  >
+                    <span>{option}</span>
+                    {result !== null && option === current.answer && (
+                      <FaCircleCheck size={16} aria-hidden="true" />
+                    )}
+                    {result === false && option === selected && (
+                      <FaCircleXmark size={16} aria-hidden="true" />
+                    )}
+                  </button>
+                );
+              })}
             </div>
-          )}
+
+            {result !== null && (
+              <div
+                className={`quiz-feedback ${result ? 'is-correct' : 'is-wrong'}`}
+                role="status"
+                aria-live="polite"
+              >
+                <div>
+                  <strong>{result ? 'Correcto' : `Era «${current.answer}»`}</strong>
+                  <p>{current.prompt}</p>
+                  <span className="quiz-feedback__source">Fuente: {current.source}</span>
+                </div>
+                <button type="button" className="btn btn--ink" onClick={handleNext}>
+                  {index + 1 >= deck.length ? 'Nueva ronda' : 'Siguiente seña'}{' '}
+                  <FaArrowRight size={12} />
+                </button>
+              </div>
+            )}
+          </div>
         </section>
 
         <aside className="practice-side">
           <section className="panel panel--side">
-            <p className="kicker">TU RACHA</p>
-            <div className="practice-stats">
-              <div>
-                <span className="stat-card__icon stat-card__icon--coral">
-                  <FaFire />
+            <p className="kicker">Cómo funciona</p>
+            <ol className="practice-steps">
+              <li>
+                <span className="practice-steps__num">01</span>
+                <span>
+                  <strong>Mira la ilustración</strong>
+                  <span>Observa la posición de las manos en la seña.</span>
                 </span>
-                <strong>{stats.streak}</strong>
-                <p>racha actual</p>
+              </li>
+              <li>
+                <span className="practice-steps__num">02</span>
+                <span>
+                  <strong>Elige la palabra</strong>
+                  <span>Una de las cuatro opciones es la correcta.</span>
+                </span>
+              </li>
+              <li>
+                <span className="practice-steps__num">03</span>
+                <span>
+                  <strong>Revisa la explicación</strong>
+                  <span>Verás cómo se hace la seña y su página del diccionario.</span>
+                </span>
+              </li>
+            </ol>
+          </section>
+
+          <section className="panel panel--side">
+            <p className="kicker">Tu ronda</p>
+            <dl className="practice-facts">
+              <div>
+                <dt>Respuestas</dt>
+                <dd>{stats.attempts}</dd>
               </div>
               <div>
-                <span className="stat-card__icon stat-card__icon--sun">
-                  <FaChartSimple />
-                </span>
-                <strong>{stats.bestStreak}</strong>
-                <p>mejor racha</p>
+                <dt>Aciertos</dt>
+                <dd>{stats.correct}</dd>
               </div>
               <div>
-                <span className="stat-card__icon stat-card__icon--teal">
-                  <FaCircleCheck />
-                </span>
-                <strong>{stats.attempts}</strong>
-                <p>respuestas totales</p>
+                <dt>Mejor racha</dt>
+                <dd>{stats.bestStreak}</dd>
               </div>
-            </div>
+            </dl>
             {!confirmReset ? (
               <button
                 type="button"
-                className="text-link"
+                className="practice-reset"
                 onClick={() => setConfirmReset(true)}
               >
                 Reiniciar estadísticas
@@ -251,17 +292,8 @@ export default function Practica() {
                 </div>
               </div>
             )}
-          </section>
-
-          <section className="panel panel--side">
-            <p className="kicker">ANTES DE PRACTICAR</p>
-            <h2>Repasa una categoría</h2>
-            <p className="muted-small">
-              Las pistas salen de días, saludos, comidas, colores y familia. Mira el video de la
-              categoría si necesitas repasar.
-            </p>
-            <Link to="/glosario" className="btn btn--soft btn--sm btn--block">
-              Ir a categorías <FaArrowRight size={11} />
+            <Link to="/glosario" className="text-link">
+              Repasar categorías <FaArrowRight size={11} />
             </Link>
           </section>
         </aside>

@@ -50,10 +50,8 @@ export default function Login() {
   return (
     <AuthShell>
       <div className="auth-form">
-        <p className="kicker">01 · ACCESO</p>
-        <h1>
-          Bienvenido de nuevo.<span className="title-dot">.</span>
-        </h1>
+        <p className="kicker">Acceso local</p>
+        <h1>Inicia sesión</h1>
         <p className="auth-form__sub">
           Entra para continuar con tus señas, tu práctica y tus favoritos.
         </p>
@@ -121,7 +119,7 @@ export default function Login() {
 
         <div className="demo-box">
           <div>
-            <p className="kicker">CUENTA DEMO</p>
+            <p className="kicker">Cuenta demo</p>
             <div className="demo-box__creds">
               <span><span className="mono">Correo</span> demo@edu-incluye.app</span>
               <span><span className="mono">Contraseña</span> demo1234</span>

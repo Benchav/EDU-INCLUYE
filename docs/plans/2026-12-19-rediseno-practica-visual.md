@@ -37,8 +37,18 @@
 - El modo local (localStorage) y flujos de auth/progreso no cambian; solo presentación y datos del quiz.
 
 ## Estado
-- [ ] Etapa 1 assets + datos
-- [ ] Etapa 2 sistema visual + shell + auth
-- [ ] Etapa 3 inicio + categorías
-- [ ] Etapa 4 práctica visual
-- [ ] Etapa 5 resto + QA final
+- [x] Etapa 1 assets + datos (commit `acd5a2f`)
+- [x] Etapa 2 sistema visual + shell + auth (`redesign.css`, fuentes, `BrandMark`, `AuthShell`, `Login/Register`, nav oscura sólida, iconos PWA nuevos)
+- [x] Etapa 3 inicio + categorías (Home con continuar + seña del día + banda de progreso única; Glosario con PageIntro compacto)
+- [x] Etapa 4 práctica visual (quiz con 22 ilustraciones LSN, 4 opciones, pista de letras, feedback con fuente, dos columnas en escritorio, stats en localStorage)
+- [x] Etapa 5 resto + QA final (Curso, Lección, Recursos, Perfil, Contacto, NotFound; sentence case; responsive)
+
+## Evidencia de cierre (2026-12-19)
+- Ilustraciones regeneradas más ajustadas (recorte al contenido + 10 px de margen) y revisadas visualmente en dos láminas: días, saludos, comidas, colores y familia corresponden a su palabra; sin celdas problemáticas.
+- QA navegador 390 px y 1440 px en `/home`, `/practica`, `/glosario`, `/recursos`, `/curso?cat=dias`, `/curso/dias-lunes`, `/perfil`, `/contacto`: **0 overflow horizontal** (`scrollWidth == clientWidth` en todas).
+- Práctica: en 390×844 la ilustración + 4 opciones quedan visibles antes de la nav (última opción termina en y≈767, nav inicia en y≈783); en 1440×900 la seña y las 4 opciones se muestran en dos columnas (opciones y≈493–607).
+- Flujo del quiz verificado en navegador: imagen local `/senas/*.webp` cargada, feedback con fuente (`Diccionario del Idioma de Señas de Nicaragua, p. 108`), persistencia en `edu.practice`, siguiente seña 01→02, pista de letras, reinicio con confirmación.
+- Nav “Categorías” activa en `/curso*`; `Header` y `BottomNav` sin tapar el último CTA (padding inferior 84 px + safe-area).
+- Build de producción (`vite preview` en 4175): inicio, práctica y home sin overflow; service worker registrado; PWA precachea 32 entradas (682 KiB) incluyendo las 22 ilustraciones WebP.
+- `npm run lint` OK; `npm test` 10/10; `npm run build` OK.
+- Gates: `impeccable detect src` sin hallazgos tras neutralizar pseudos viejos (quedan solo referencias de la hoja heredada); `sloplint` reporta reglas de estilo heredadas (eyebrows, literales de color, `#fff`) sin defectos funcionales; `security-audit/advise` no añade hallazgos (sin dependencias nuevas; su auditoría completa con contenedor queda a decisión del usuario).

@@ -81,7 +81,7 @@ export default function Leccion() {
         <article className="lesson-main">
           <header className="lesson-header">
             <p className="kicker">
-              {category?.name} · SEÑA {String(index + 1).padStart(2, '0')} DE{' '}
+              {category?.name} · Seña {String(index + 1).padStart(2, '0')} de{' '}
               {String(list.length).padStart(2, '0')}
             </p>
             <div className="lesson-header__title">
@@ -97,7 +97,7 @@ export default function Leccion() {
             <section className="panel lesson-video">
               <div className="section-head">
                 <div>
-                  <p className="kicker">VIDEO DE LA CATEGORÍA</p>
+                  <p className="kicker">Video de la categoría</p>
                   <h2>Mira la seña en contexto</h2>
                 </div>
               </div>
@@ -154,7 +154,7 @@ export default function Leccion() {
           <nav className="lesson-nav" aria-label="Señas anterior y siguiente">
             {prev ? (
               <Link to={`/curso/${prev.id}`} className="lesson-nav__link lesson-nav__link--prev">
-                <span className="mono">ANTERIOR</span>
+                <span className="mono">Anterior</span>
                 <strong>
                   <FaArrowLeft size={11} /> {prev.name}
                 </strong>
@@ -164,14 +164,14 @@ export default function Leccion() {
             )}
             {next ? (
               <Link to={`/curso/${next.id}`} className="lesson-nav__link lesson-nav__link--next">
-                <span className="mono">SIGUIENTE</span>
+                <span className="mono">Siguiente</span>
                 <strong>
                   {next.name} <FaArrowRight size={11} />
                 </strong>
               </Link>
             ) : (
               <Link to={`/curso?cat=${category?.id}`} className="lesson-nav__link lesson-nav__link--next">
-                <span className="mono">FIN DE LA CATEGORÍA</span>
+                <span className="mono">Fin de la categoría</span>
                 <strong>
                   Volver a {category?.shortName} <FaArrowRight size={11} />
                 </strong>
@@ -184,7 +184,7 @@ export default function Leccion() {
           <section className="panel panel--side">
             <div className="section-head">
               <div>
-                <p className="kicker">EN ESTA CATEGORÍA</p>
+                <p className="kicker">En esta categoría</p>
                 <h2>{category?.name}</h2>
               </div>
             </div>

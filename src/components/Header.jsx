@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { FaRightFromBracket } from 'react-icons/fa6';
 import BrandMark from './BrandMark';
 import InstallPWAButton from './InstallPWAButton';
@@ -25,9 +25,15 @@ function initials(name = '') {
 export default function Header() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   if (!user) return null;
 
   const firstName = user.name.split(' ')[0];
+  const isSectionActive = (to, navActive) => {
+    if (navActive) return true;
+    if (to === '/glosario') return pathname.startsWith('/curso');
+    return false;
+  };
 
   const handleLogout = () => {
     logout();
@@ -53,7 +59,9 @@ export default function Header() {
             <NavLink
               key={link.to}
               to={link.to}
-              className={({ isActive }) => `topnav__link ${isActive ? 'is-active' : ''}`}
+              className={({ isActive }) =>
+                `topnav__link ${isSectionActive(link.to, isActive) ? 'is-active' : ''}`
+              }
             >
               {link.label}
             </NavLink>
