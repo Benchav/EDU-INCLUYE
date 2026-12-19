@@ -3,126 +3,182 @@
     "id": "q01",
     "categoryId": "dias",
     "answer": "Lunes",
-    "prompt": "Forma la letra L con la mano dominante: índice y pulgar extendidos formando un ángulo recto."
+    "prompt": "Forma la letra L con la mano dominante (índice y pulgar extendidos formando un ángulo recto.)",
+    "image": "/senas/lunes.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 161"
   },
   {
     "id": "q02",
     "categoryId": "dias",
     "answer": "Martes",
-    "prompt": "Forma la letra M con tres dedos extendidos y el pulgar y el meñique doblados."
+    "prompt": "Forma la letra M (tres dedos extendidos: índice, medio y anular; pulgar y meñique doblados).",
+    "image": "/senas/martes.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 186"
   },
   {
     "id": "q03",
     "categoryId": "dias",
     "answer": "Miércoles",
-    "prompt": "Haz la letra M y añade un pequeño movimiento lateral o diagonal."
+    "prompt": "Haz la letra M nuevamente, pero esta vez realiza un pequeño movimiento en dirección lateral o diagonal.",
+    "image": "/senas/miercoles.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 186"
   },
   {
     "id": "q04",
     "categoryId": "dias",
     "answer": "Jueves",
-    "prompt": "Forma la letra J con el índice extendido y los demás dedos doblados."
+    "prompt": "Forma la letra J con la mano (índice extendido, los demás dedos doblados).",
+    "image": "/senas/jueves.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 167"
   },
   {
     "id": "q05",
     "categoryId": "dias",
     "answer": "Viernes",
-    "prompt": "Forma la letra V con el índice y el medio extendidos, como una señal de paz."
+    "prompt": "Forma la letra V (índice y medio extendidos como señal de paz).",
+    "image": "/senas/viernes.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 149"
   },
   {
     "id": "q06",
     "categoryId": "dias",
     "answer": "Sábado",
-    "prompt": "Cierra la mano formando un puño, como señal de descanso al final de la semana."
+    "prompt": "Cierra la mano formando un puño (puede representar descanso o el final de la semana).",
+    "image": "/senas/sabado.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 48"
   },
   {
     "id": "q07",
     "categoryId": "dias",
     "answer": "Domingo",
-    "prompt": "Abre ambas manos con los dedos extendidos y las palmas hacia arriba."
+    "prompt": "Abre ambas manos con los dedos extendidos y palmas hacia arriba.",
+    "image": "/senas/domingo.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 197"
   },
   {
     "id": "q08",
     "categoryId": "saludos",
     "answer": "Hola",
-    "prompt": "Abre la mano con la palma al frente y muévela de un lado a otro a la altura del rostro."
+    "prompt": "Abre la mano (palma hacia el frente) y muévela de un lado a otro a la altura del rostro.",
+    "image": "/senas/hola.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 13"
   },
   {
     "id": "q09",
     "categoryId": "saludos",
     "answer": "Buenos días",
-    "prompt": "Primero saluda con «hola» y luego forma una L con la mano no dominante sobre el brazo contrario."
+    "prompt": "Primero, saluda con “hola”, luego: Coloca la mano no dominante en forma de “L” en el antebrazo (como sosteniendo un periódico).",
+    "image": "/senas/buenos-dias.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 10"
   },
   {
     "id": "q10",
     "categoryId": "saludos",
-    "answer": "Adiós",
-    "prompt": "Levanta la mano abierta y muévela de un lado a otro, igual que un saludo, pero al terminar una conversación."
+    "answer": "Buenas tardes",
+    "prompt": "Coloca la mano no dominante extendida (como una superficie).La mano dominante la cubre parcialmente en un movimiento hacia abajo.",
+    "image": "/senas/buenas-tardes.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 19"
   },
   {
     "id": "q11",
     "categoryId": "saludos",
     "answer": "Gracias",
-    "prompt": "Coloca la punta de los dedos sobre el mentón y haz un movimiento suave hacia adelante y un poco hacia abajo."
+    "prompt": "Mano dominante abierta, con los dedos juntos.Coloca la punta de los dedos sobre el mentón (parte inferior de la boca).Haz un movimiento suave hacia adelante y ligeramente hacia abajo, como si enviaras un beso sin los labios.",
+    "image": "/senas/gracias.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 13"
   },
   {
     "id": "q12",
     "categoryId": "comidas",
     "answer": "Leche",
-    "prompt": "Coloca el puño cerca de la boca, como si ordeñaras una vaca."
+    "prompt": "Coloca el puño cerca de la boca, como si ordeñaras una vaca.",
+    "image": "/senas/leche.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 101"
   },
   {
     "id": "q13",
     "categoryId": "comidas",
-    "answer": "Cereal",
-    "prompt": "Usa la mano dominante con los dedos juntos y estirados como una cuchara, llevando el movimiento hacia la boca."
+    "answer": "Pan",
+    "prompt": "Una mano queda horizontal como tabla y la mano dominante hace un movimiento de corte sobre la palma, como si cortaras pan.",
+    "image": "/senas/pan.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 96"
   },
   {
     "id": "q14",
     "categoryId": "comidas",
-    "answer": "Pan",
-    "prompt": "Una mano queda horizontal como una tabla y la otra hace un movimiento de corte sobre la palma."
+    "answer": "Huevo",
+    "prompt": "Une los dedos índice y pulgar de ambas manos, una sobre otra.",
+    "image": "/senas/huevo.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 108"
   },
   {
     "id": "q15",
-    "categoryId": "comidas",
-    "answer": "Huevo",
-    "prompt": "Une los dedos índice y pulgar de ambas manos, una sobre otra."
+    "categoryId": "colores",
+    "answer": "Rojo",
+    "prompt": "Color rojo: amplía tu vocabulario visual para describir objetos, ropa y alimentos.",
+    "image": "/senas/rojo.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 182"
   },
   {
     "id": "q16",
     "categoryId": "colores",
-    "answer": "Rojo",
-    "prompt": "Es el color de la sangre y de frutas como la fresa."
+    "answer": "Verde",
+    "prompt": "Color verde: úsalo para describir plantas, frutas y paisajes.",
+    "image": "/senas/verde.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 149"
   },
   {
     "id": "q17",
     "categoryId": "colores",
-    "answer": "Verde",
-    "prompt": "Es el color de las hojas y de la mayoría de las plantas."
+    "answer": "Amarillo",
+    "prompt": "Color amarillo: practica la seña y describe objetos de tu entorno.",
+    "image": "/senas/amarillo.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 49"
   },
   {
     "id": "q18",
     "categoryId": "colores",
-    "answer": "Azul",
-    "prompt": "Es el color del cielo despejado y del mar profundo."
+    "answer": "Naranja",
+    "prompt": "Color naranja: una seña útil para describir frutas y objetos cotidianos.",
+    "image": "/senas/naranja.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 107"
   },
   {
     "id": "q19",
-    "categoryId": "familia",
-    "answer": "Mamá",
-    "prompt": "Es la persona que te dio la vida y suele acompañarte al crecer."
+    "categoryId": "colores",
+    "answer": "Blanco",
+    "prompt": "Color blanco: completa los colores básicos para describir con más precisión.",
+    "image": "/senas/blanco.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 17"
   },
   {
     "id": "q20",
     "categoryId": "familia",
-    "answer": "Papá",
-    "prompt": "Es la figura paterna de la familia."
+    "answer": "Mamá",
+    "prompt": "Seña para nombrar a la madre dentro del círculo familiar. Practícala frente al espejo junto al video de la categoría.",
+    "image": "/senas/mama.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 185"
   },
   {
     "id": "q21",
     "categoryId": "familia",
     "answer": "Hermano",
-    "prompt": "Palabra para nombrar al hijo de tus padres además de ti."
+    "prompt": "Seña para nombrar al hermano. Úsala junto a los nombres de tu familia.",
+    "image": "/senas/hermano.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 80",
+    "excludeOptions": [
+      "Hermana"
+    ]
+  },
+  {
+    "id": "q22",
+    "categoryId": "familia",
+    "answer": "Abuelo",
+    "prompt": "Seña para nombrar al abuelo. Mírala en el video y repítela acompañada de una frase sencilla.",
+    "image": "/senas/abuelo.webp",
+    "source": "Diccionario del Idioma de Señas de Nicaragua, p. 42",
+    "excludeOptions": [
+      "Abuela"
+    ]
   }
 ]
