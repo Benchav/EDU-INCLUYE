@@ -51,22 +51,17 @@ export default function Glosario() {
   return (
     <div className="page glossario-page">
       <PageIntro
-        kicker="VOCABULARIO EN SEÑAS"
-        title={
-          <>
-            Elige una categoría.<br />
-            <em>Aprende a tu ritmo.</em>
-          </>
-        }
-        subtitle="Ocho mundos de vocabulario cotidiano con video, explicación y seguimiento. Empieza por lo que más uses y avanza desde ahí."
+        kicker="Vocabulario en señas"
+        title="Categorías"
+        subtitle={`${cats.length} temas y ${totalContents} señas para aprender a tu ritmo: video, explicación y seguimiento en cada uno.`}
         actions={
-          <div className="glossary-progress card card--tight">
-            <p className="mono">TU AVANCE</p>
+          <div className="glossary-progress">
+            <p className="mono">Avance</p>
             <strong>
               {totalSeen}
               <span>/{totalContents}</span>
             </strong>
-            <p>señas vistas en total</p>
+            <p>señas vistas</p>
           </div>
         }
       />

@@ -14,8 +14,8 @@ export default defineConfig({
         description:
           'Plataforma educativa para aprender Lengua de Señas Nicaragüense a tu ritmo, con videos y práctica interactiva.',
         lang: 'es',
-        theme_color: '#1B1638',
-        background_color: '#FBF6EE',
+        theme_color: '#1E2430',
+        background_color: '#F4EFE5',
         start_url: '/',
         display: 'standalone',
         scope: '/',
@@ -26,7 +26,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,woff,woff2}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,woff,woff2,webp}'],
       },
     }),
   ],

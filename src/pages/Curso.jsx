@@ -52,7 +52,7 @@ export default function Curso() {
     return (
       <div className="page curso-page">
         <PageIntro
-          kicker="ELIGE UN TEMA"
+          kicker="Elige un tema"
           title={
             <>
               ¿Por dónde quieres <em>empezar?</em>
@@ -179,7 +179,7 @@ export default function Curso() {
             <section className="panel" aria-labelledby="course-video-title">
               <div className="section-head">
                 <div>
-                  <p className="kicker">LECCIÓN EN VIDEO</p>
+                  <p className="kicker">Lección en video</p>
                   <h2 id="course-video-title">Mira y repite con calma</h2>
                 </div>
                 <span className="topic topic--lsn">Lengua de señas</span>
@@ -204,7 +204,7 @@ export default function Curso() {
           <section className="panel" aria-labelledby="course-vocab-title">
             <div className="section-head">
               <div>
-                <p className="kicker">VOCABULARIO DE LA CATEGORÍA</p>
+                <p className="kicker">Vocabulario de la categoría</p>
                 <h2 id="course-vocab-title">Señas para practicar</h2>
               </div>
               <span className="results-pill mono">
@@ -269,7 +269,7 @@ export default function Curso() {
         <aside className="course-side">
           {shortVideo && (
             <section className="panel panel--side" aria-labelledby="short-title">
-              <p className="kicker">REPASO RÁPIDO</p>
+              <p className="kicker">Repaso rápido</p>
               <h2 id="short-title">Un vistazo corto</h2>
               <VideoPlayer
                 youtubeId={shortVideo.youtubeId}
@@ -284,7 +284,7 @@ export default function Curso() {
           )}
 
           <section className="panel panel--side">
-            <p className="kicker">CONSEJO DE ESTUDIO</p>
+            <p className="kicker">Consejo de estudio</p>
             <h2>Señar frente al espejo</h2>
             <p className="muted-small">
               Mira cada seña por completo una vez, repítela despacio y luego intenta hacerla sin
@@ -296,7 +296,7 @@ export default function Curso() {
           </section>
 
           <section className="panel panel--side">
-            <p className="kicker">SIGUIENTE PASO</p>
+            <p className="kicker">Siguiente paso</p>
             <h2>Más categorías</h2>
             <div className="side-links">
               {categoriesWithCounts()

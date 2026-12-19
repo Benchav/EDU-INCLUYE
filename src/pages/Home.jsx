@@ -1,19 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  FaArrowRight,
-  FaChartSimple,
-  FaFire,
-  FaHeart,
-  FaPlay,
-  FaLightbulb,
-} from 'react-icons/fa6';
-import PageIntro from '../components/PageIntro';
+import { FaArrowRight, FaPlay } from 'react-icons/fa6';
 import ProgressBar from '../components/ProgressBar';
 import CategoryCard from '../components/CategoryCard';
 import VideoPlayer from '../components/VideoPlayer';
 import { useAuth } from '../hooks/useAuth';
-import { categoriesWithCounts, getVideoById } from '../lib/catalog';
+import { categoriesWithCounts, getVideoById, practica, videos } from '../lib/catalog';
 import { overallStats, continueLearning, categoryStats } from '../lib/learning';
 import { getPrefs, getPracticeStats } from '../lib/storage';
 
@@ -34,133 +26,143 @@ export default function Home() {
     : 0;
   const cats = categoriesWithCounts();
   const introVideo = getVideoById('rukz6uuLbzg');
+  const dayIndex = Math.floor(Date.now() / 86400000) % practica.length;
+  const signOfDay = practica[dayIndex];
 
   return (
     <div className="page home-page" data-tick={tick}>
-      <PageIntro
-        kicker="TU RUTA DE APRENDIZAJE"
-        title={
-          <>
-            Hola, {firstName}.<br />
-            <em>¿Qué seña aprendemos hoy?</em>
-          </>
-        }
-        subtitle="Avanza a tu ritmo: mira un video, marca lo que ya reconoces y pon a prueba tu memoria con la práctica diaria."
-        actions={
-          <Link to="/glosario" className="btn btn--primary">
-            Explorar categorías <FaArrowRight size={13} />
-          </Link>
-        }
-      />
-
-      <section className="stat-strip" aria-label="Resumen de tu aprendizaje">
-        <article className="stat-card">
-          <span className="stat-card__icon stat-card__icon--coral">
-            <FaChartSimple />
-          </span>
-          <p className="mono stat-card__label">PROGRESO TOTAL</p>
-          <strong className="stat-card__value">{stats.percent}%</strong>
-          <ProgressBar value={stats.percent} tone="ink" />
-          <p className="stat-card__hint">
-            {stats.seen} de {stats.totalContents} señas vistas
+      <header className="home-head">
+        <div>
+          <p className="kicker">Tu semana en LSN</p>
+          <h1>
+            Hola, <em>{firstName}</em>
+          </h1>
+          <p className="home-head__lede">
+            Retoma donde quedaste o entrena la mirada con una seña del diccionario.
           </p>
-        </article>
-
-        <article className="stat-card">
-          <span className="stat-card__icon stat-card__icon--teal">
-            <FaFire />
-          </span>
-          <p className="mono stat-card__label">RACHA ACTUAL</p>
-          <strong className="stat-card__value">{practice.streak}</strong>
-          <p className="stat-card__hint">
-            Respuestas correctas seguidas · Mejor: {practice.bestStreak}
-          </p>
-        </article>
-
-        <article className="stat-card">
-          <span className="stat-card__icon stat-card__icon--sun">
-            <FaLightbulb />
-          </span>
-          <p className="mono stat-card__label">PRECISIÓN EN PRÁCTICA</p>
-          <strong className="stat-card__value">{accuracy}%</strong>
-          <ProgressBar value={accuracy} tone="accent" />
-          <p className="stat-card__hint">
-            {practice.correct} de {practice.attempts} aciertos
-          </p>
-        </article>
-
-        <article className="stat-card">
-          <span className="stat-card__icon stat-card__icon--lilac">
-            <FaHeart />
-          </span>
-          <p className="mono stat-card__label">SEÑAS GUARDADAS</p>
-          <strong className="stat-card__value">{stats.favorites}</strong>
-          <p className="stat-card__hint">
-            En {stats.categoriesStarted} de {stats.totalCategories} categorías
-          </p>
-        </article>
-      </section>
-
-      <section className={`continue-card accent-${cont.category.accent}`}>
-        <div className="continue-card__content">
-          <p className="kicker">CONTINUAR DONDE QUEDASTE</p>
-          <h2>{cont.category.name}</h2>
-          <p className="continue-card__desc">{cont.category.description}</p>
-          <div className="chip-row">
-            <span className="chip">{cont.total} señas</span>
-            <span className="chip">Nivel {cont.category.level}</span>
-            <span className="chip">Video incluido</span>
-          </div>
-          <ProgressBar
-            value={cont.percent}
-            tone="accent"
-            label={`${cont.seen} de ${cont.total} vistas`}
-            showLabel
-          />
-          <div className="btn-row">
-            {cont.nextContent && (
-              <Link to={`/curso/${cont.nextContent.id}`} className="btn btn--ink">
-                {cont.percent === 100 ? 'Repasar' : 'Continuar con'} «{cont.nextContent.name}»{' '}
-                <FaArrowRight size={13} />
-              </Link>
-            )}
-            <Link to={`/curso?cat=${cont.category.id}`} className="btn btn--ghost">
-              Ver categoría
-            </Link>
-          </div>
         </div>
-        <Link
-          to={`/curso?cat=${cont.category.id}`}
-          className="continue-card__art"
-          aria-label={`Ver la categoría ${cont.category.name}`}
-        >
-          <img
-            className="continue-card__thumb"
-            src={`https://i.ytimg.com/vi/${cont.category.videoId}/hqdefault.jpg`}
-            alt=""
-            loading="lazy"
-            onError={(event) => {
-              event.currentTarget.style.display = 'none';
-            }}
-          />
-          <span className="continue-card__scrim" aria-hidden="true" />
-          <span className="continue-card__number mono">
-            {String(cont.category.order).padStart(2, '0')}
-          </span>
-          <span className="continue-card__play" aria-hidden="true">
-            <FaPlay size={13} />
-          </span>
-          <span className="continue-card__caption">
-            Video · {cont.category.shortName}
-          </span>
+        <Link to="/glosario" className="btn btn--ghost">
+          Ver categorías <FaArrowRight size={13} />
         </Link>
+      </header>
+
+      <div className="home-top-grid">
+        <section
+          className={`continue-card accent-${cont.category.accent}`}
+          aria-labelledby="continue-title"
+        >
+          <div className="continue-card__content">
+            <p className="kicker">Continuar donde quedaste</p>
+            <h2 id="continue-title">{cont.category.name}</h2>
+            <p className="continue-card__desc">{cont.category.description}</p>
+            <div className="chip-row">
+              <span className="chip">{cont.total} señas</span>
+              <span className="chip">Nivel {cont.category.level.toLowerCase()}</span>
+            </div>
+            <ProgressBar
+              value={cont.percent}
+              tone="accent"
+              label={`${cont.seen} de ${cont.total} vistas`}
+              showLabel
+            />
+            <div className="btn-row">
+              {cont.nextContent && (
+                <Link to={`/curso/${cont.nextContent.id}`} className="btn btn--ink">
+                  {cont.percent === 100 ? 'Repasar' : 'Continuar con'} {cont.nextContent.name}{' '}
+                  <FaArrowRight size={13} />
+                </Link>
+              )}
+              <Link to={`/curso?cat=${cont.category.id}`} className="btn btn--ghost">
+                Ver categoría
+              </Link>
+            </div>
+          </div>
+          <Link
+            to={`/curso?cat=${cont.category.id}`}
+            className="continue-card__art"
+            aria-label={`Ver la categoría ${cont.category.name}`}
+          >
+            <img
+              className="continue-card__thumb"
+              src={`https://i.ytimg.com/vi/${cont.category.videoId}/hqdefault.jpg`}
+              alt=""
+              loading="lazy"
+              onError={(event) => {
+                event.currentTarget.style.display = 'none';
+              }}
+            />
+            <span className="continue-card__scrim" aria-hidden="true" />
+            <span className="continue-card__number mono">
+              {String(cont.category.order).padStart(2, '0')}
+            </span>
+            <span className="continue-card__play" aria-hidden="true">
+              <FaPlay size={13} />
+            </span>
+            <span className="continue-card__caption">Video · {cont.category.shortName}</span>
+          </Link>
+        </section>
+
+        <aside className="sign-of-day" aria-labelledby="sign-of-day-title">
+          <p className="kicker" id="sign-of-day-title">
+            Seña del día
+          </p>
+          <Link to="/practica" className="sign-of-day__plate" aria-label="Ir a la práctica visual">
+            <img
+              src={signOfDay.image}
+              alt="Ilustración de una seña en Lengua de Señas Nicaragüense"
+              loading="lazy"
+            />
+          </Link>
+          <p className="sign-of-day__copy">
+            Mira la ilustración y adivina qué palabra representa. Luego puedes repasar su
+            explicación en la práctica.
+          </p>
+          <Link to="/practica" className="btn btn--primary btn--sm">
+            Adivinar la palabra <FaArrowRight size={12} />
+          </Link>
+        </aside>
+      </div>
+
+      <section className="progress-band" aria-label="Resumen de tu aprendizaje">
+        <div className="progress-band__lead">
+          <p className="kicker">Progreso total</p>
+          <strong>{stats.percent}%</strong>
+          <ProgressBar value={stats.percent} tone="accent" />
+          <small>
+            {stats.seen} de {stats.totalContents} señas vistas
+          </small>
+        </div>
+        <dl className="progress-band__stats">
+          <div>
+            <dt>Señas vistas</dt>
+            <dd>
+              {stats.seen}
+              <small>/{stats.totalContents}</small>
+            </dd>
+          </div>
+          <div>
+            <dt>Aciertos seguidos</dt>
+            <dd>
+              {practice.streak}
+              <small>mejor {practice.bestStreak}</small>
+            </dd>
+          </div>
+          <div>
+            <dt>Precisión</dt>
+            <dd>{accuracy}%</dd>
+          </div>
+          <div>
+            <dt>Guardadas</dt>
+            <dd>{stats.favorites}</dd>
+          </div>
+        </dl>
       </section>
 
       <div className="home-columns">
         <section className="home-block" aria-labelledby="home-cats-title">
           <div className="section-head">
             <div>
-              <p className="kicker">EXPLORA EL VOCABULARIO</p>
+              <p className="kicker">Vocabulario</p>
               <h2 id="home-cats-title">Categorías para practicar</h2>
             </div>
             <Link to="/glosario" className="text-link">
@@ -183,7 +185,7 @@ export default function Home() {
         <aside className="home-block">
           <div className="section-head">
             <div>
-              <p className="kicker">PARA EMPEZAR</p>
+              <p className="kicker">Para empezar</p>
               <h2>Video de la semana</h2>
             </div>
           </div>
@@ -195,14 +197,12 @@ export default function Home() {
                 className="video-player--card"
               />
               <div className="feature-video__body">
-                <span className={`topic topic--${introVideo.topic}`}>
-                  Lengua de señas
-                </span>
+                <span className="topic topic--lsn">Lengua de señas</span>
                 <h3>{introVideo.title}</h3>
                 <p className="feature-video__channel">{introVideo.channel}</p>
                 <p className="feature-video__desc">{introVideo.description}</p>
                 <Link to="/recursos" className="text-link">
-                  Ver los 22 videos <FaArrowRight size={11} />
+                  Ver los {videos.length} videos <FaArrowRight size={11} />
                 </Link>
               </div>
             </article>
@@ -210,25 +210,18 @@ export default function Home() {
         </aside>
       </div>
 
-      <section className="practice-banner accent-sun">
-        <div className="practice-banner__text">
-          <p className="kicker">PRÁCTICA DIARIA</p>
-          <h2>Dos minutos al día hacen la diferencia.</h2>
+      <section className="practice-strip" aria-labelledby="practice-strip-title">
+        <div>
+          <p className="kicker">Práctica visual</p>
+          <h2 id="practice-strip-title">Mira la seña. Adivina la palabra.</h2>
           <p>
-            Responde preguntas cortas sobre las señas que ya viste. Tus aciertos y tu racha se
-            guardan automáticamente en este navegador.
+            {practica.length} ilustraciones del diccionario LSN para reconocer señas reales. Llevas{' '}
+            {practice.attempts} respuestas y {accuracy}% de precisión.
           </p>
-          <div className="chip-row">
-            <span className="chip">{practice.attempts} respuestas</span>
-            <span className="chip">{accuracy}% de precisión</span>
-            <span className="chip">Mejor racha: {practice.bestStreak}</span>
-          </div>
         </div>
-        <div className="practice-banner__actions">
-          <Link to="/practica" className="btn btn--ink btn--lg">
-            Empezar práctica <FaPlay size={11} />
-          </Link>
-        </div>
+        <Link to="/practica" className="btn btn--lg">
+          Empezar práctica <FaPlay size={12} />
+        </Link>
       </section>
     </div>
   );

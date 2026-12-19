@@ -7,7 +7,7 @@ export default function AuthShell({ children }) {
     <div className="auth">
       <aside className="auth__pitch">
         <Link to="/" className="brand brand--auth" aria-label="EduIncluye">
-          <BrandMark size={44} decorative />
+          <BrandMark size={40} decorative />
           <span className="brand__text">
             <strong>
               EduIncluye<span className="brand__dot">.</span>
@@ -16,50 +16,39 @@ export default function AuthShell({ children }) {
           </span>
         </Link>
 
-        <div className="auth__pitch-body">
-          <p className="kicker kicker--light">APRENDER SIN BARRERAS</p>
-          <h2>
-            Aprende con las manos,
-            <br />
-            <em>conecta con el corazón.</em>
-          </h2>
-          <p className="auth__lead">
-            Un espacio para descubrir la Lengua de Señas Nicaragüense con videos reales,
-            vocabulario cotidiano y práctica a tu ritmo.
-          </p>
-          <ul className="auth__features">
-            <li>
-              <span className="mono">01</span>
-              <div>
-                <strong>8 categorías, 65 señas</strong>
-                <p>Saludos, familia, números, colores, comidas y más.</p>
-              </div>
-            </li>
-            <li>
-              <span className="mono">02</span>
-              <div>
-                <strong>Videos de la comunidad sorda</strong>
-                <p>Canal 15 · Agarra la Seña, BICU, Teletón Nicaragua y UNICEF.</p>
-              </div>
-            </li>
-            <li>
-              <span className="mono">03</span>
-              <div>
-                <strong>Tu ritmo, tu progreso</strong>
-                <p>Todo se guarda en este navegador, sin nube ni servidores.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
+        <figure className="auth__plate">
+          <div className="sign-plate">
+            <img
+              src="/senas/hola.webp"
+              alt="Ilustración de la seña Hola en Lengua de Señas Nicaragüense"
+            />
+          </div>
+          <figcaption>
+            <span>Hola · seña de saludo</span>
+            <span className="mono">Diccionario LSN, p. 13</span>
+          </figcaption>
+        </figure>
 
-        <div className="auth__pitch-footer">
-          <span>65 señas</span>
-          <span>22 videos</span>
-          <span>100% local</span>
+        <div className="auth__pitch-foot">
+          <p>
+            Diccionario ilustrado, videos de la comunidad sorda y práctica visual para aprender
+            Lengua de Señas Nicaragüense a tu ritmo.
+          </p>
+          <dl className="auth__facts">
+            <div>
+              <dt>8</dt>
+              <dd>categorías</dd>
+            </div>
+            <div>
+              <dt>65</dt>
+              <dd>señas</dd>
+            </div>
+            <div>
+              <dt>22</dt>
+              <dd>videos</dd>
+            </div>
+          </dl>
         </div>
-        <span className="auth__orb auth__orb--one" aria-hidden="true" />
-        <span className="auth__orb auth__orb--two" aria-hidden="true" />
-        <BrandMark size={280} decorative className="auth__watermark" />
       </aside>
 
       <section className="auth__panel">

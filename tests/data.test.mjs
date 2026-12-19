@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 
 const url = (name) => new URL(`../src/data/${name}`, import.meta.url);
 const loadJson = async (name) => JSON.parse(await readFile(url(name), 'utf8'));
@@ -55,7 +56,7 @@ test('los videos de YouTube son únicos, válidos y tienen metadatos', () => {
   assert.ok(videos.some((v) => v.topic === 'cultura'));
 });
 
-test('las preguntas de práctica apuntan a señas reales de su categoría', () => {
+test('las preguntas de práctica apuntan a señas reales y tienen ilustración local', () => {
   assert.ok(practica.length >= 16);
   for (const q of practica) {
     const content = contents.find(
@@ -63,5 +64,11 @@ test('las preguntas de práctica apuntan a señas reales de su categoría', () =
     );
     assert.ok(content, `respuesta "${q.answer}" existe en ${q.categoryId}`);
     assert.ok(q.prompt.length > 15);
+    assert.match(q.image, /^\/senas\/[a-z-]+\.webp$/, `imagen de ${q.answer}`);
+    assert.ok(
+      existsSync(new URL(`../public${q.image}`, import.meta.url)),
+      `archivo inexistente ${q.image}`,
+    );
+    assert.match(q.source, /Diccionario .* p\. \d+/, `fuente de ${q.answer}`);
   }
 });

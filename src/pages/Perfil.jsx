@@ -105,7 +105,7 @@ export default function Perfil() {
   return (
     <div className="page perfil-page">
       <PageIntro
-        kicker="MI ESPACIO"
+        kicker="Mi espacio"
         title={
           <>
             Tu progreso,
@@ -127,7 +127,7 @@ export default function Perfil() {
             <div className="profile-card__head">
               <span className="avatar avatar--xl">{initials(user?.name)}</span>
               <div>
-                <p className="kicker">CUENTA LOCAL</p>
+                <p className="kicker">Cuenta local</p>
                 <h2>{user?.name}</h2>
                 <p className="profile-card__email">{user?.email}</p>
               </div>
@@ -171,7 +171,7 @@ export default function Perfil() {
           <section className="panel" aria-labelledby="profile-categories-title">
             <div className="section-head">
               <div>
-                <p className="kicker">AVANCE POR CATEGORÍA</p>
+                <p className="kicker">Avance por categoría</p>
                 <h2 id="profile-categories-title">Tu recorrido</h2>
               </div>
               <span className="results-pill mono">{stats.percent}% total</span>
@@ -201,7 +201,7 @@ export default function Perfil() {
           <section className="panel" aria-labelledby="profile-favs-title">
             <div className="section-head">
               <div>
-                <p className="kicker">GUARDADAS CON CORAZÓN</p>
+                <p className="kicker">Guardadas con corazón</p>
                 <h2 id="profile-favs-title">Tus señas favoritas</h2>
               </div>
               <span className="results-pill mono">{favorites.length}</span>
@@ -241,7 +241,7 @@ export default function Perfil() {
 
         <aside className="profile-side">
           <section className="panel panel--side">
-            <p className="kicker">RESUMEN</p>
+            <p className="kicker">Resumen</p>
             <div className="profile-stat-grid">
               <div>
                 <span className="stat-card__icon stat-card__icon--coral">
@@ -282,7 +282,7 @@ export default function Perfil() {
           </section>
 
           <section className="panel panel--side">
-            <p className="kicker">DATOS Y PRIVACIDAD</p>
+            <p className="kicker">Datos y privacidad</p>
             <h2>Todo queda en tu navegador</h2>
             <p className="muted-small">
               Tu cuenta, progreso, favoritos, práctica y mensajes se guardan en localStorage.
@@ -325,7 +325,7 @@ export default function Perfil() {
           </section>
 
           <section className="panel panel--side">
-            <p className="kicker">SESIÓN</p>
+            <p className="kicker">Sesión</p>
             <div className="side-actions">
               <Link to="/contacto" className="btn btn--ghost btn--sm btn--block">
                 <FaEnvelope size={12} /> Escribir un mensaje

@@ -52,7 +52,7 @@ export default function Contacto() {
   return (
     <div className="page contacto-page">
       <PageIntro
-        kicker="HABLEMOS"
+        kicker="Hablemos"
         title={
           <>
             ¿Dudas o ideas? <em>Escríbenos.</em>
@@ -65,7 +65,7 @@ export default function Contacto() {
         <section className="panel contact-form-panel">
           <div className="section-head">
             <div>
-              <p className="kicker">FORMULARIO</p>
+              <p className="kicker">Formulario</p>
               <h2>Cuéntanos en qué te podemos ayudar</h2>
             </div>
           </div>
@@ -134,7 +134,7 @@ export default function Contacto() {
 
         <aside className="contact-side">
           <section className="panel panel--side accent-coral">
-            <p className="kicker">CONTACTO</p>
+            <p className="kicker">Contacto</p>
             <h2>EduIncluye</h2>
             <ul className="contact-info">
               <li>
@@ -162,7 +162,7 @@ export default function Contacto() {
           </section>
 
           <section className="panel panel--side">
-            <p className="kicker">CÓMO FUNCIONA ESTA DEMO</p>
+            <p className="kicker">Cómo funciona esta demo</p>
             <h2>
               <FaCircleInfo size={14} /> Todo local
             </h2>
@@ -178,7 +178,7 @@ export default function Contacto() {
       <section className="panel local-messages" aria-labelledby="local-messages-title">
         <div className="section-head">
           <div>
-            <p className="kicker">GUARDADOS EN ESTE NAVEGADOR</p>
+            <p className="kicker">Guardados en este navegador</p>
             <h2 id="local-messages-title">Tus mensajes locales</h2>
           </div>
           <span className="results-pill mono">{messages.length}</span>

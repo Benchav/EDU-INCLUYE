@@ -14,7 +14,7 @@ export default function NotFound() {
         <div className="not-found__mark">
           <BrandMark size={58} decorative />
         </div>
-        <p className="kicker">ERROR 404 · FUERA DEL MAPA</p>
+        <p className="kicker">Error 404 · fuera del mapa</p>
         <h1>
           Esta seña todavía
           <br />

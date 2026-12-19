@@ -32,7 +32,7 @@ export default function Recursos() {
   return (
     <div className="page recursos-page">
       <PageIntro
-        kicker="BIBLIOTECA ABIERTA"
+        kicker="Biblioteca abierta"
         title={
           <>
             Aprende también <em>con videos.</em>
@@ -41,7 +41,7 @@ export default function Recursos() {
         subtitle="Una selección curada de YouTube: series de Lengua de Señas Nicaragüense, historia de la comunidad sorda y recursos para docentes."
         actions={
           <div className="mini-stat card card--tight">
-            <p className="mono">BIBLIOTECA</p>
+            <p className="mono">Biblioteca</p>
             <strong>{videos.length}</strong>
             <p>videos verificados</p>
           </div>
@@ -58,7 +58,7 @@ export default function Recursos() {
             />
           </div>
           <div className="featured-video__body">
-            <p className="kicker">VIDEO DESTACADO · PARA EMPEZAR</p>
+            <p className="kicker">Video destacado · para empezar</p>
             <h2 id="featured-video-title">{featured.title}</h2>
             <p className="featured-video__channel">
               {featured.channel} {featured.duration ? `· ${featured.duration}` : ''}
@@ -88,7 +88,7 @@ export default function Recursos() {
       <section className="recursos-library" aria-labelledby="videos-title">
         <div className="section-head">
           <div>
-            <p className="kicker">EXPLORA POR TEMA</p>
+            <p className="kicker">Explora por tema</p>
             <h2 id="videos-title">Videos para aprender y compartir</h2>
           </div>
           <span className="results-pill mono">{filtered.length} videos</span>
@@ -121,7 +121,7 @@ export default function Recursos() {
       <section className="recursos-materials" aria-labelledby="materials-title">
         <div className="section-head">
           <div>
-            <p className="kicker">PARA LLEVAR CONTIGO</p>
+            <p className="kicker">Para llevar contigo</p>
             <h2 id="materials-title">Materiales y guías</h2>
           </div>
         </div>
@@ -145,7 +145,7 @@ export default function Recursos() {
             <span className="material-card__icon">
               <FaBookOpen />
             </span>
-            <p className="kicker">PRÁCTICA</p>
+            <p className="kicker">Práctica</p>
             <h3>Pon a prueba lo aprendido</h3>
             <p>
               Preguntas cortas con pistas, racha y precisión. Ideal para dos minutos al día antes
@@ -160,7 +160,7 @@ export default function Recursos() {
             <span className="material-card__icon">
               <FaLightbulb />
             </span>
-            <p className="kicker">CONSEJO</p>
+            <p className="kicker">Consejo</p>
             <h3>Mira, repite y convive</h3>
             <p>
               Los videos son de canales de la comunidad sorda nicaragüense. Mira con calma,

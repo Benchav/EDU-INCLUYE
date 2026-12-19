@@ -37,7 +37,7 @@ export default function Register() {
   return (
     <AuthShell>
       <div className="auth-form">
-        <p className="kicker">02 · NUEVA CUENTA</p>
+        <p className="kicker">Nueva cuenta local</p>
         <h1>
           Empieza a señar.<span className="title-dot">.</span>
         </h1>
